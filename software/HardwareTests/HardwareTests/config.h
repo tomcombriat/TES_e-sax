@@ -1,7 +1,14 @@
 #ifndef _CONFIG_
 #define _CONFIG_
 
+#define SN 2
 
+#if (SN == 2)
+#define BOARD_VERSION 42
+#endif
+
+
+#if (BOARD_VERSION == 42)
 // SPI 0
 #define SPI_CLK 2
 #define SPI_TX 3
@@ -16,9 +23,9 @@
 
 // Screen
 #define OLED_SPI SPI
-#define OLED_DC     6
-#define OLED_CS     5
-#define OLED_RESET  7
+#define OLED_DC 6
+#define OLED_CS 5
+#define OLED_RESET 7
 
 // Joystick
 #define JOYX_PIN 27
@@ -30,6 +37,8 @@
 // Shift registers
 #define N_SHIFT_REG 3
 #define SR_LOAD_PIN 11
+
+#endif
 
 
 

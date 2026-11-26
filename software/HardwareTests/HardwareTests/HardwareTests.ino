@@ -6,17 +6,18 @@
 #include <MIDI.h>
 #include <TES_Button.h>
 #include "config.h"
-
-/*
-TODO:
- - midi
-*/
+#include <MIDI.h>
 
 
 
 
 Adafruit_SSD1306 display(128, 64, &SPI, OLED_DC, OLED_RESET, OLED_CS);
 TES_Button joyButton(JOY_BUTTON_PIN, false, JOY_RESPONSE_TIME);
+
+MIDI_CREATE_INSTANCE(HardwareSerial, Serial1, MIDI);
+byte midi_channel = 2, midi_channel_chords = 3;
+int8_t midi_transpose = 0;
+int8_t midi_octave = 0;
 
 void setup() {
   // Simple things
@@ -57,7 +58,8 @@ void setup() {
   SPI1.begin();
   SPI1.beginTransaction(SPISettings(20000000, MSBFIRST, SPI_MODE0));
 
-
+// MIDI
+  MIDI.begin(MIDI_CHANNEL_OMNI);
 
 
 
@@ -83,5 +85,6 @@ void loop() {
   Serial.print("    ");
   Serial.println(srRes, BIN);
 
+MIDI.sendNoteOn(66,10,1);
   delay(100);
 }
