@@ -29676,7 +29676,7 @@
 			)
 		)
 		(property "Value" "Neck - O:bk, breath:red, Vcc:white, Bite:yellow"
-			(at 3 -4 0)
+			(at 7.748 -4.652 0)
 			(layer "B.Fab")
 			(uuid "3886cb5a-65de-4f1c-bb1d-8e161b3d1373")
 			(effects
@@ -31662,8 +31662,8 @@
 			)
 		)
 	)
-	(gr_text "Neck\nY:O BK:B \nR:3.3"
-		(at 206.629 71.882 0)
+	(gr_text "Neck\nBK:O R:Br \nWh:3.3 \nY:Bit"
+		(at 206.629 71.196 0)
 		(layer "B.SilkS")
 		(uuid "0e80d38e-50a6-4b2d-9388-c3dfe1670572")
 		(effects
