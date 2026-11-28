@@ -16,23 +16,6 @@
 
 
 
-#define NUMBER_OF_SHIFT_CHIPS   3
-
-#define DATA_WIDTH   NUMBER_OF_SHIFT_CHIPS * 8
-
-// Width of pulse to trigger the shift register to read and latch.
-#define PULSE_WIDTH_USEC   3
-
-
-
-
-int ploadPin        = 7;  // Connects to Parallel load pin the 165
-int clockEnablePin  = 9;  // Connects to Clock Enable pin the 165
-int dataPin         = 8; // Connects to the Q7 pin the 165
-int clockPin        = 14; // Connects to the Clock pin the 165
-
-
-
 uint32_t read_shift_regs()
 {
   digitalWrite(SR_LOAD_PIN, LOW);

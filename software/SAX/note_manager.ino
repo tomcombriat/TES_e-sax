@@ -18,10 +18,6 @@
 
 
 note_manager::note_manager() {
-  pinMode(ploadPin, OUTPUT);
-  pinMode(clockEnablePin, OUTPUT);
-  pinMode(clockPin, OUTPUT);
-  pinMode(dataPin, INPUT);
 }
 
 byte * note_manager::get_note()
@@ -39,8 +35,8 @@ bool note_manager::update()
 {
   unsigned int current_touch = read_shift_regs();
 
-  /* Serial.println(current_touch, BIN);
-    delay(100);*/
+   Serial.println(current_touch, BIN);
+    delay(100);
 
   // Getting modifying touches
   octave.manual_input( bool(current_touch & 0b000000010000000000000000)); //mouhahahah

@@ -235,6 +235,12 @@ void setup() {
   SPI1.setSCK(SPI1_CLK);
   SPI1.setTX(SPI1_TX);  // or setMOSI()
 
+  SPI1.begin();
+  SPI1.beginTransaction(SPISettings(20000000, MSBFIRST, SPI_MODE0));
+
+  // serial registers
+  pinMode(SR_LOAD_PIN, OUTPUT);
+
 
 
   // I2C
