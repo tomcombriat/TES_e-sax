@@ -13,7 +13,9 @@
 
 
 
-#include <EEPROM.h>
+//#include <EEPROM.h>
+#include <at24c256.h>
+AT24C256 EEPROM(AT24C_ADDRESS_0,Wire1);
 
 
 #define N_presets 20

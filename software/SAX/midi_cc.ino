@@ -88,6 +88,7 @@ bool midi_cc::update()
       return true;
     }
   }
+  return false;
 }
 
 bool midi_cc::has_changed()

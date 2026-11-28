@@ -22,7 +22,7 @@ curved_analog_input::curved_analog_input(int _pin, short _global_max , int _biai
 }
 
 
-bool curved_analog_input::update()
+void curved_analog_input::update()
 {
   changed = false;
   if (millis() - last_read_time > response_time)

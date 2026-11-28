@@ -248,7 +248,7 @@ void get_joy_input_ranges()
 }
 
 
-int save_joy_input_ranges()
+void save_joy_input_ranges()
 
 {
 

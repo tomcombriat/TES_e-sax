@@ -19,7 +19,7 @@ class curved_analog_input
     curved_analog_input();
     curved_analog_input(int _pin, short _global_max , int _biais  , unsigned long _response_time, short _N_bits_low, short _N_bits_high);
 
-    bool update();
+    void update();
     int MSB(), LSB(),value();
     void calibrate();
     void set_sensitivity(int8_t _sensitivity);
