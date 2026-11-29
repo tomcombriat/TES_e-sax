@@ -1,6 +1,6 @@
 #ifndef _LEDstrand_
 #define _LEDstrand_
-
+#include "config.h"
 
 /*
       Combriat 2018, 2019, 2020
@@ -11,7 +11,7 @@
       This is the include file for the class managing the lep strand (NeoPixel)
 */
 
-#define NUM_LEDS 20
+
 
 class LEDstrand
 {

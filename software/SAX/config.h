@@ -5,6 +5,7 @@
 
 #if (SN == 2)
 #define BOARD_VERSION 42
+#define NOTE_MAPPING "note_map_2.h"
 #endif
 
 
@@ -48,6 +49,10 @@
 // EEPROM
 #define EEPROM_SCL 15
 #define EEPROM_SDA 14
+
+// NeoPixel
+#define LED_DATA_PIN 21
+#define NUM_LEDS 20
 
 
 
