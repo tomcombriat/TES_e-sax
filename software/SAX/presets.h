@@ -20,7 +20,7 @@ AT24C256 EEPROM(AT24C_ADDRESS_0,Wire1);
 
 #define N_presets 20
 #define N_presets_parameters 24
-#define EEPROM_SIZE 2048
+//#define EEPROM_SIZE 2048
 int current_preset = 0,current_preset_loaded = 0;
 
 void eeprom_init();

@@ -50,12 +50,16 @@
 
 void eeprom_init()
 {
-
+     digitalWrite(LED_BUILTIN,HIGH);
   for (byte i = 0; i < N_presets; i++)
   {
+    Serial.print("Saving preset: ");
+    Serial.print(i);
     preset_save(i);
+    Serial.println("Done!");
 
   }
+  //save_joy_input_ranges();
 }
 
 
@@ -118,7 +122,15 @@ void preset_save(byte i)
 
 void preset_recall(byte i)
 {
+  /*
+for (int j=0;j<25;j++)
+{
+Serial.print(j);
+Serial.print(" ");
+Serial.println(EEPROM.read(i * N_presets_parameters+j));
 
+
+}*/
 
   byte data;
   data = EEPROM.read(i * N_presets_parameters);
@@ -152,6 +164,7 @@ void preset_recall(byte i)
     joy_Y.compute_scaling_factor(JOY_PB_TARGET_RANGE);
   }
   joy_X.compute_scaling_factor(JOY_BASE_TARGET_RANGE);
+
 
   data =  EEPROM.read( i * N_presets_parameters + 7);
   normal_up_modifier = static_cast<int8_t>(data);
@@ -192,12 +205,19 @@ void preset_recall(byte i)
   data = EEPROM.read( i * N_presets_parameters + 23);
   midi_channel_chords=static_cast<byte>(data);
 
-
-
+delay(2000);
+for (int j=0;j<3;j++){
+Serial.print(selected_arp[0]);
+Serial.print(" ");
+Serial.print(selected_chord[j]);
+Serial.print("  ");
+}
+Serial.println("");
 
   for (int j = 0; j < 3; j++) arp[j].set_notes(arp_N[selected_arp[j]], arp_times[selected_arp[j]], arp_notes[selected_arp[j]], arp_name[selected_arp[j]], arp_long_names[selected_arp[j]]);
   for (int j = 0; j < 3; j++) chords[j].set_notes(chord_N[selected_chord[j]],  chord_notes[selected_chord[j]], chord_name[selected_chord[j]], chord_long_names[selected_chord[j]]);
   //breath.set_scaling_factor(((breath_sensitivity * 0.1) + 1) * 127 / 2000.);
+
 
 }
 
@@ -224,13 +244,13 @@ void get_joy_input_ranges()
     joy_X.compute_scaling_factor(JOY_BASE_TARGET_RANGE);
   */
   uint16_t data;
-  data = EEPROM.read( N_presets * N_presets_parameters + 23);
-  data += EEPROM.read( N_presets * N_presets_parameters + 24) << 8;
+  data = EEPROM.read( N_presets * N_presets_parameters + 24);
+  data += EEPROM.read( N_presets * N_presets_parameters + 25) << 8;
   joy_X.set_input_range(static_cast<uint16_t>(data));
 
   data = 0;
-  data = EEPROM.read( N_presets * N_presets_parameters + 25);
-  data += EEPROM.read( N_presets * N_presets_parameters + 26) << 8;
+  data = EEPROM.read( N_presets * N_presets_parameters + 26);
+  data += EEPROM.read( N_presets * N_presets_parameters + 27) << 8;
   joy_Y.set_input_range(static_cast<uint16_t>(data));
 
   if (!pitchbend_enable)
