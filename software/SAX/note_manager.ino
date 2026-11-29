@@ -20,6 +20,28 @@
 note_manager::note_manager() {
 }
 
+
+bool note_manager::update() {
+  unsigned int current_touch = read_shift_regs();
+  down_menu.manual_input(0);
+  right_menu.manual_input(0);
+  left_menu.manual_input(0);
+  up_menu.manual_input(0);
+  up_preset.manual_input(0);
+  down_preset.manual_input(0);
+
+  for (byte i = 0; i < POLYPHONY; i++) {
+    previous_note[i] = note[i];
+    note[i] = 0;
+  }
+
+#include NOTE_MAPPING
+
+  return true;
+}
+
+
+/*
 byte * note_manager::get_note()
 {
   return note;
@@ -29,8 +51,8 @@ byte * note_manager::get_previous_note()
 {
   return previous_note;
 }
-
-
+*/
+/*
 bool note_manager::update()
 {
   unsigned int current_touch = read_shift_regs();
@@ -65,19 +87,20 @@ bool note_manager::update()
 
 
 
-
+*/
 
   /*****************************
     MODE NORMAL: like a real sax, no more, no less
   */
 
+
+/*
   if (global_mode == MODE_NORMAL)
   {
 
     unsigned int current_touch_no_mod = current_touch & (0b111111101101111111111111);  //haha (removing modifiers) and dead valves (first right hand)
 
-   /* Serial.println(current_touch_no_mod);
-    delay(100);*/
+
 
     switch (current_touch_no_mod)
     {
@@ -95,9 +118,7 @@ bool note_manager::update()
         note[0] = 48;
         break;
 
-      /* case 2622532:  //C bass (G#)
-         note[0] = 48;
-         break;*/
+
 
       case 1048589: //C# bass
         note[0] = 49;
@@ -107,49 +128,37 @@ bool note_manager::update()
         note[0] = 50;
         break;
 
-      /* case 2622540: //D  (G#)
-         note[0] = 50;
-         break;*/
+
 
       case 1050645: //D#
         note[0] = 51;
         break;
 
-      /* case 2638924: //D# (G#)
-         note[0] = 51;
-         break;*/
+ 
 
       case 1083397: //E
         note[0] = 52;
         break;
 
-      /*case 3671116: //E  (G#)
-        note[0] = 52;
-        break;*/
+
 
       case 9472005: //F
         note[0] = 53;
         break;
 
-      /*case 3675212: //F (G#)
-        note[0] = 53;
-        break;*/
+
 
       case 1083399: //F#
         note[0] = 54;
         break;
 
-      /* case 3671132: //F#  (G#)
-         note[0] = 54;
-         break;*/
+
 
       case 9473029: //F# (sub down)
         note[0] = 54;
         break;
 
-      /* case 3675244: //F# (sub down) (G#)
-         note[0] = 54;
-         break;*/
+ 
 
       case 9472007: //G
         note[0] = 55;
@@ -163,25 +172,19 @@ bool note_manager::update()
         note[0] = 56;
         break;
 
-      /* case 10004495: //G# (C#)
-         note[0] = 56;
-         break;*/
+
 
       case 9996294: //G# (B)
         note[0] = 56;
         break;
 
-      /* case 3675164: //G# (B)
-         note[0] = 56;
-         break;*/
+
 
       case 9996290: //G#  (Bb)
         note[0] = 56;
         break;
 
-      /* case 10786468: //G#  (Bb)
-         note[0] = 56;
-         break;*/
+
 
       case 9472135: //A
         note[0] = 57;
@@ -254,14 +257,6 @@ bool note_manager::update()
         note[0] = 58;
         break;
 
-      /* case 8794912: //A# (D)
-         note[0] = 58;
-         break;*/
-
-      /* case 3675736: //A# (G)
-         note[0] = 58;
-         break;*/
-
       case 9734535: //B
         note[0] = 59;
         left_menu.manual_input(1);
@@ -320,31 +315,20 @@ bool note_manager::update()
         note[0] = 60;
         break;
 
-      /*  case 15754009: //C
-          note[0] = 60;
-          break;
-      */
+
 
       case 11831687: //C#
         note[0] = 61;
         break;
 
-      /*  case 8828592: //C#
-          note[0] = 61;
-          break;*/
+
 
       case 11831429: //C# (F)
         up_menu.manual_input(1);
         note[0] = 61;
         break;
 
-      /* case 8796080: //C# (F)
-         note[0] = 61;
-         break;*/
-
-      /* case 8827824: //C# (F#)
-         note[0] = 61;
-         break;*/
+ 
 
       case 3442823: //C# (F#)
         down_menu.manual_input(1);
@@ -357,19 +341,14 @@ bool note_manager::update()
         note[0] = 61;
         break;
 
-      /*  case 8795056: //C# (E)
-          note[0] = 61;
-          break;
-      */
+
 
 
       case 3410053: //C# (D)
         note[0] = 61;
         break;
 
-      /*  case 8794928: //C# (D)
-          note[0] = 61;
-          break;*/
+
 
       case 3410069: //C# (D#)
         note[0] = 61;
@@ -392,10 +371,6 @@ bool note_manager::update()
         note[0] = 64;
         break;
 
-      /*     case 16706841:  //E
-             note[0] = 64;
-             break;
-      */
       case 11852263:  //F
         note[0] = 65;
         break;
@@ -432,26 +407,16 @@ bool note_manager::update()
 
 
 
-
+*/
 
   /**************************************************
      MODE EWI/CHORD/ARP which share common keyings
    **************************************************/
-
+/*
   else
   {
-    /*
-                                                             0b000000000100000000000000
-                                                             0b010000000000000000000000
-                                                             0b000000000000001000000000
-                                                             0b000000000000010000000000
-                                                             0b000000100000000000000000
-                                                             0b101111001001100111111111
-    */
-    unsigned int current_touch_no_mod = current_touch & (0b101111001001100111111111);  //haha (removing modifiers)
 
-  /*  Serial.println(current_touch_no_mod);
-    delay(100);*/
+    unsigned int current_touch_no_mod = current_touch & (0b101111001001100111111111);  //haha (removing modifiers)
 
 
     switch (current_touch_no_mod)
@@ -469,51 +434,34 @@ bool note_manager::update()
         note[0] = 61;
         break;
 
-      /* case 12072536:  // C# (Bb)
-         note[0] = 61;
-         break;*/
+ 
 
       case 11831429:  // C# (F)
         note[0] = 61;
         up_menu.manual_input(1);
         break;
 
-      /*   case 8796080:  // C# (F)
-           note[0] = 61;
-           break;*/
+
 
       case 3442823:  // C# (F#)
         note[0] = 61;
         down_menu.manual_input(1);
         break;
 
-      /*   case 8827824:  // C# (F#)
-           note[0] = 61;
-           break;*/
+
 
       case 3442821:  // C# (E)
         note[0] = 61;
         break;
 
-      /* case 8794800:  // C# (E)
-         note[0] = 61;
-         break;*/
-
       case 3410053:  // C# (D)
         note[0] = 61;
         break;
-
-      /*  case 8794672:  // C# (D)
-          note[0] = 61;
-          break;*/
 
       case 11569287:  // C
         note[0] = 60;
         right_menu.manual_input(1);
         break;
-      /* case 398464: //C
-         note[0] = 60;
-         break;*/
       case 11569285: //C (F)
         note[0] = 60;
         break;
@@ -532,9 +480,6 @@ bool note_manager::update()
               case 3145861: //C (C)
         note[0] = 60;
         break;
-      /* case 8689328: //C
-         note[0] = 60;
-         break;*/
       case 9734535:  // B
         note[0] = 59;
         left_menu.manual_input(1);
@@ -543,26 +488,13 @@ bool note_manager::update()
         note[0] = 58;
         break;
 
-      /*  case 12064344:  // A# (F)
-          note[0] = 58;
-          break;*/
-
       case 1345671:  // A# (F#)
         note[0] = 58;
         break;
 
-      /*  case 8827552:  // A# (F#)
-          note[0] = 58;
-          break;*/
-
       case 1345669:  // A# (E)
         note[0] = 58;
         break;
-      /*
-            case 8795040:  // A# (E)
-              note[0] = 58;
-              break;*/
-
       case 1312901:  // A# (D)
         note[0] = 58;
         break;
@@ -582,9 +514,6 @@ bool note_manager::update()
       case 9472135:  // A
         note [0] = 57;
         break;
-      /* case 8697760:  // A
-         note [0] = 57;
-         break;*/
       case 9472133:  // A (F)
         note [0] = 57;
         break;
@@ -603,10 +532,6 @@ bool note_manager::update()
       case 1048709:  // A (C)
         note [0] = 57;
         break;
-
-      /*   case 8663584:  // A
-           note [0] = 57;
-           break;*/
       case 9996295:  // G#
         note[0] = 56;
         break;
@@ -616,39 +541,21 @@ bool note_manager::update()
       case 1083399:  // F#
         note[0] = 54;
         break;
-      /* case 3671132:  // F# (G#)
-         note[0] = 54;
-         break;*/
       case 9472005:  // F
         note[0] = 53;
         break;
-      /* case 3675212:  // F (G#)
-         note[0] = 53;
-         break;*/
       case 1083397:  // E
         note [0] = 52;
         break;
-      /*  case 3671116:  // E (G#)
-          note [0] = 52;
-          break;*/
       case 1050645:  // D#
         note[0] = 51;
         break;
-      /* case 2638924:  // D# (G#)
-         note[0] = 51;
-         break;*/
       case 1050629:  // D
         note[0] = 50;
         break;
-      /* case 2622540:  // D (G#)
-         note[0] = 50;
-         break;*/
       case 1048581:  // C-1
         note[0] = 48;
         break;
-      /* case 2622532:  // C-1 (G#)
-         note[0] = 48;
-         break;*/
       case 1048589:  // C#-1
         note[0] = 49;
         break;
@@ -694,7 +601,12 @@ bool note_manager::update()
 
     if (note[0] != 0)
     {
+      */
+
+
       /********* NORMAL */
+
+      /*
       if (global_mode == MODE_EWI)
       {
         if (modifier_up.is_pressed()) note[0] += normal_up_modifier;
@@ -702,8 +614,10 @@ bool note_manager::update()
         if (modifier_down.is_pressed()) note[0] += normal_down_modifier;
       }
 
-
+*/
       /****** ARPEGIO */
+
+      /*
       if (global_mode == MODE_ARPEGIO || global_mode == MODE_ARPEGIO_RAND)
       {
         for (byte i = 0; i < 3; i++)
@@ -715,8 +629,10 @@ bool note_manager::update()
           }
         }
       }
-
+*/
       /********* CHORDS **/
+
+      /*
       if (global_mode == MODE_CHORD)
       {
         if (replacing_chord == true)
@@ -762,3 +678,4 @@ bool note_manager::update()
   }
   return false;
 }
+*/

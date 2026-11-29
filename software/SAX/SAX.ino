@@ -15,7 +15,25 @@
 #include <MIDI.h>
 
 
+enum modes { MODE_NORMAL,
+             MODE_EWI,
+             MODE_ARPEGIO,
+             MODE_CHORD,
+             MODE_ARPEGIO_RAND };
 
+char global_modes[5] = { 'N', 'E', 'A', 'C', 'R' };
+
+/****************************/
+/******* STATE **************/
+/****************************/
+bool delta_mode = true;
+byte global_mode = MODE_NORMAL;
+bool played = false;
+bool pitchbend_enable = false;
+bool dynamic_velocity = true;
+bool HQ_breath = false;
+bool replacing_chord = true;
+bool LED_mode = true;
 
 
 #include "analog_input.h"
@@ -44,7 +62,6 @@
 
 
 // Strand
-#define DATA_PIN 23
 
 #define SUB_MODIFIER_RESPONSE_TIME 20
 #define MODIFIER_RESPONSE_TIME 20
@@ -65,7 +82,7 @@
 
 
 Adafruit_SSD1306 display(128, 64, &OLED_SPI, OLED_DC, OLED_RESET, OLED_CS);
-Adafruit_NeoPixel strip(NUM_LEDS, DATA_PIN, NEO_GRBW + NEO_KHZ800);
+Adafruit_NeoPixel strip(NUM_LEDS, LED_DATA_PIN, NEO_GRBW + NEO_KHZ800);
 
 
 /*
@@ -74,13 +91,9 @@ Adafruit_NeoPixel strip(NUM_LEDS, DATA_PIN, NEO_GRBW + NEO_KHZ800);
   #define MODE_CHORD 2
   #define MODE_ARPEGIO_RAND 3*/
 
-enum modes { MODE_NORMAL,
-             MODE_EWI,
-             MODE_ARPEGIO,
-             MODE_CHORD,
-             MODE_ARPEGIO_RAND };
+
 //enum chord_modes {REPLACE, STACK};
-char global_modes[5] = { 'N', 'E', 'A', 'C', 'R' };
+
 
 
 #define JOY_BASE_TARGET_RANGE 127
@@ -143,18 +156,6 @@ int8_t midi_octave = 0;
 
 
 
-
-/****************************/
-/******* STATE **************/
-/****************************/
-bool delta_mode = true;
-byte global_mode = MODE_NORMAL;
-bool played = false;
-bool pitchbend_enable = false;
-bool dynamic_velocity = true;
-bool HQ_breath = false;
-bool replacing_chord = true;
-bool LED_mode = true;
 
 
 
@@ -222,6 +223,9 @@ LEDstrand strand;
 
 
 void setup() {
+
+    Serial.begin(115200);
+    while (!Serial.available()) {delay(100);}
   pinMode(LED_BUILTIN, OUTPUT);
 
   digitalWrite(LED_BUILTIN, HIGH);
@@ -246,6 +250,7 @@ void setup() {
   // I2C
   Wire1.setSCL(EEPROM_SCL);
   Wire1.setSDA(EEPROM_SDA);
+  Wire1.begin();
 
   digitalWrite(LED_BUILTIN,LOW);
 
@@ -253,9 +258,8 @@ void setup() {
 
 
   analogReadResolution(12);
-  Serial.begin(115200);
 
-  Serial.println("cc");
+
 
   pinMode(BATT_PIN, INPUT);
   delay(20);
@@ -268,12 +272,12 @@ void setup() {
   display.setTextSize(2);
   display.print("e-Sax");
   display.display();
-  //strip.begin();  // initialize strip (required!)
-  //strand.splash();
-  //delay(200);
+  strip.begin();  // initialize strip (required!)
+  strand.splash();
+  delay(200);
   for (int i = 0; i < 3; i++) arp[i].set_notes(arp_N[i], arp_times[i], arp_notes[i], arp_name[i], arp_long_names[i]);
   for (int i = 0; i < 3; i++) chords[i].set_notes(chord_N[i], chord_notes[i], chord_name[i], chord_long_names[i]);
-
+ 
 
   //joy_X.set_invert(true);
   //joy_Y.set_invert(true);
@@ -285,6 +289,8 @@ void setup() {
   joy_Y.set_min_max(-127, 127);
   breath.set_min_max(0, 16383);
 
+
+
   display.setRotation(2);
 
   MIDI.begin(MIDI_CHANNEL_OMNI);
@@ -294,14 +300,18 @@ void setup() {
 
   batt.update();
   //batt.display_percentage();
-  //eeprom_init();  // On first loading of this code only for teensy
+  eeprom_init();  // On first loading of this code only for teensy
   // TESTING
+
+ 
+
   display.clearDisplay();
   display.setCursor(30, 15);
   display.print(analogRead(BATT_PIN));
   display.display();
 
   preset_recall(0);
+   digitalWrite(LED_BUILTIN,HIGH);
   delay(500);
   joy_X.calibrate();
   joy_Y.calibrate();
@@ -310,10 +320,11 @@ void setup() {
 
   for (int i = 0; i < NUM_LEDS; i++) strip.setPixelColor(i, strip.ColorHSV(47000));
   strip.show();
+
+
 }
 
 void loop() {
-
 
   if ((!played && millis() - stop_played_time > SCREEN_IDLE_WAITING_TIME)) {
     ssd.draw_standby_screen(midi_octave, midi_transpose, global_mode, delta_mode, X_CC.get_value(), Y_CC.get_value(), tap.get_tempo());
