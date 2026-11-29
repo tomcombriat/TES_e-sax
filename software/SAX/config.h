@@ -2,6 +2,7 @@
 #define _CONFIG_
 
 #define SN 2
+//#define FIRST_FLASH // to initialize the eeprom
 
 #if (SN == 2)
 #define BOARD_VERSION 42

@@ -224,8 +224,7 @@ LEDstrand strand;
 
 void setup() {
 
-    Serial.begin(115200);
-    while (!Serial.available()) {delay(100);}
+  Serial.begin(115200);
   pinMode(LED_BUILTIN, OUTPUT);
 
   digitalWrite(LED_BUILTIN, HIGH);
@@ -252,7 +251,7 @@ void setup() {
   Wire1.setSDA(EEPROM_SDA);
   Wire1.begin();
 
-  digitalWrite(LED_BUILTIN,LOW);
+  digitalWrite(LED_BUILTIN, LOW);
 
   display.begin(SSD1306_SWITCHCAPVCC);
 
@@ -277,7 +276,7 @@ void setup() {
   delay(200);
   for (int i = 0; i < 3; i++) arp[i].set_notes(arp_N[i], arp_times[i], arp_notes[i], arp_name[i], arp_long_names[i]);
   for (int i = 0; i < 3; i++) chords[i].set_notes(chord_N[i], chord_notes[i], chord_name[i], chord_long_names[i]);
- 
+
 
   //joy_X.set_invert(true);
   //joy_Y.set_invert(true);
@@ -299,11 +298,13 @@ void setup() {
 
 
   batt.update();
-  //batt.display_percentage();
+//batt.display_percentage();
+#ifdef FIRST_FLASH
   eeprom_init();  // On first loading of this code only for teensy
+#endif
   // TESTING
 
- 
+
 
   display.clearDisplay();
   display.setCursor(30, 15);
@@ -311,7 +312,7 @@ void setup() {
   display.display();
 
   preset_recall(0);
-   digitalWrite(LED_BUILTIN,HIGH);
+  digitalWrite(LED_BUILTIN, HIGH);
   delay(500);
   joy_X.calibrate();
   joy_Y.calibrate();
@@ -320,8 +321,6 @@ void setup() {
 
   for (int i = 0; i < NUM_LEDS; i++) strip.setPixelColor(i, strip.ColorHSV(47000));
   strip.show();
-
-
 }
 
 void loop() {

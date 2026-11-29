@@ -53,11 +53,7 @@ void eeprom_init()
      digitalWrite(LED_BUILTIN,HIGH);
   for (byte i = 0; i < N_presets; i++)
   {
-    Serial.print("Saving preset: ");
-    Serial.print(i);
     preset_save(i);
-    Serial.println("Done!");
-
   }
   //save_joy_input_ranges();
 }
@@ -122,15 +118,6 @@ void preset_save(byte i)
 
 void preset_recall(byte i)
 {
-  /*
-for (int j=0;j<25;j++)
-{
-Serial.print(j);
-Serial.print(" ");
-Serial.println(EEPROM.read(i * N_presets_parameters+j));
-
-
-}*/
 
   byte data;
   data = EEPROM.read(i * N_presets_parameters);
@@ -205,14 +192,6 @@ Serial.println(EEPROM.read(i * N_presets_parameters+j));
   data = EEPROM.read( i * N_presets_parameters + 23);
   midi_channel_chords=static_cast<byte>(data);
 
-delay(2000);
-for (int j=0;j<3;j++){
-Serial.print(selected_arp[0]);
-Serial.print(" ");
-Serial.print(selected_chord[j]);
-Serial.print("  ");
-}
-Serial.println("");
 
   for (int j = 0; j < 3; j++) arp[j].set_notes(arp_N[selected_arp[j]], arp_times[selected_arp[j]], arp_notes[selected_arp[j]], arp_name[selected_arp[j]], arp_long_names[selected_arp[j]]);
   for (int j = 0; j < 3; j++) chords[j].set_notes(chord_N[selected_chord[j]],  chord_notes[selected_chord[j]], chord_name[selected_chord[j]], chord_long_names[selected_chord[j]]);
