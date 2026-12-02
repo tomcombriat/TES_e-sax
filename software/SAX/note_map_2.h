@@ -82,66 +82,66 @@ if (global_mode == MODE_NORMAL) {
       break;
     case 4918472:  //A# (mod down)
       note[0] = 58;
-      break; /// stopped here
-    case 4426962-16:  //A# (F)
+      break; 
+    case 4394178:  //A# (F)
       note[0] = 58;
       break;
-    case 4951186-16:  //A# (F#)
+    case 4951170:  //A# (F#)
       note[0] = 58;
       break;
-    case 4426898-16:  //A# (E)
+    case 4394114:  //A# (E)
       note[0] = 58;
       break;
-    case 4426770-16:  //A# (D)
+    case 4393986:  //A# (D)
       note[0] = 58;
       break;
-    case 4434962-16:  //A# (D#)
+    case 4402178:  //A# (D#)
       note[0] = 58;
       break;
-    case 232466-16:  //A# (C)
+    case 199682:  //A# (C)
       note[0] = 58;
       break;
-    case 4951250-16:  //B
+    case 4951234:  //B
       note[0] = 59;
       left_menu.manual_input(1);
       break;
-    case 4918512-16:  //C
+    case 4918496:  //C
       note[0] = 60;
       right_menu.manual_input(1);
       break;       
-    case 4852976-16:  //C (G)
+    case 4852960:  //C (G)
       note[0] = 60;
       break;
-    case 4394224-16:  //C (F)
+    case 4394208:  //C (F)
       note[0] = 60;
       break;
-    case 4328688-16:  //C (F (G)))
+    case 4328672:  //C (F (G)))
       note[0] = 60;
       break;
-    case 4918456-16:  //C (F#)
+    case 4918432:  //C (F#)
       note[0] = 60;
       break;
-    case 4852920-16:  //C (F# (G))
+    case 4852896:  //C (F# (G))
       note[0] = 60;
       break;
-    case 4394168-16:  //C (E)
+    case 4394144:  //C (E)
       note[0] = 60;
       break; 
-    case 4328624-16:  //C (E (G))
+    case 4328608:  //C (E (G))
       note[0] = 60;
       break;
-    case 4394032-16:  //C (D)
+    case 4394016:  //C (D)
       note[0] = 60;
       break;
-    case 4328496-16:  //C (D (G))
+    case 4328480:  //C (D (G))
       note[0] = 60;
       break;
-    case 4402224-16:  //C (D#)
+    case 4402208:  //C (D#)
       note[0] = 60;
       break;
-    case 4336688-16:  //C (D# (G))
+    case 4336672:  //C (D# (G))
       note[0] = 60;
-      break;
+      break;  // stopped here
     case 4967634-16:  //C (mod mid)
       note[0] = 60;
       break;
