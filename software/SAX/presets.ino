@@ -251,9 +251,9 @@ void save_joy_input_ranges()
 
 {
 
-  EEPROM.write((N_presets) * N_presets_parameters + 23, static_cast<byte> (joy_X.get_input_range()));
-  EEPROM.write((N_presets) * N_presets_parameters + 24, static_cast<byte> (joy_X.get_input_range() >> 8));
-  EEPROM.write((N_presets) * N_presets_parameters + 25, static_cast<byte> (joy_Y.get_input_range()));
-  EEPROM.write((N_presets) * N_presets_parameters + 26, static_cast<byte> (joy_Y.get_input_range() >> 8));
+  EEPROM.write((N_presets) * N_presets_parameters + 24, static_cast<byte> (joy_X.get_input_range()));
+  EEPROM.write((N_presets) * N_presets_parameters + 25, static_cast<byte> (joy_X.get_input_range() >> 8));
+  EEPROM.write((N_presets) * N_presets_parameters + 26, static_cast<byte> (joy_Y.get_input_range()));
+  EEPROM.write((N_presets) * N_presets_parameters + 27, static_cast<byte> (joy_Y.get_input_range() >> 8));
 
 }
