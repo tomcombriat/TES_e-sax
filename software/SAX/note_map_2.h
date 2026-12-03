@@ -5,8 +5,8 @@ if (global_mode == MODE_NORMAL) {
   unsigned int current_touch_no_mod = current_touch & (0b011111111111111111111110);  // removing dead valves and modifiers
 
   /// Note mapping
-  Serial.println(current_touch_no_mod);
-  delay(500);
+ /* Serial.println(current_touch_no_mod);
+  delay(500);*/
 
 
   switch (current_touch_no_mod) {
@@ -141,31 +141,31 @@ if (global_mode == MODE_NORMAL) {
       break;
     case 4336672:  //C (D# (G))
       note[0] = 60;
-      break;  // stopped here
-    case 4967634-16:  //C (mod mid)
+      break;  
+    case 4967618:  //C (mod mid)
       note[0] = 60;
       break;
-    case 4951282-16:  //C#
+    case 4951266:  //C#
       note[0] = 61;
       break;
-    case 4426994-16:  //C# (F)
+    case 4394210:  //C# (F)
       up_menu.manual_input(1);
       note[0] = 61;
       break;
-    case 4951218-16:  //C# (F#)
+    case 4951202:  //C# (F#)
       down_menu.manual_input(1);
       note[0] = 61;
       break;
-    case 4426930-16:  //C# (E)
+    case 4394146:  //C# (E)
       note[0] = 61;
       break;
-    case 4426802-16:  //C# (D)
+    case 4394018:  //C# (D)
       note[0] = 61;
       break;
-    case 4434994-16:  //C# (D#)
+    case 4402210:  //C# (D#)
       note[0] = 61;
       break;
-    case 232498-16:  //C# (C)
+    case 199714:  //C# (C)
       note[0] = 61;
       break; 
     case 5999842:  //D
