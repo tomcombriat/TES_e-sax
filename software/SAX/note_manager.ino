@@ -36,8 +36,11 @@ bool note_manager::update() {
   }
 
 #include NOTE_MAPPING
-
-  return true;
+for (byte i = 0; i < POLYPHONY; i++) 
+{
+  if (previous_note[i]!=note[i]) return true;
+}
+  return false;
 }
 
 
