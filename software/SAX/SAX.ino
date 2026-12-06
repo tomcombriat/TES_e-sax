@@ -30,6 +30,7 @@ bool pitchbend_enable = false;
 bool dynamic_velocity = true;
 bool HQ_breath = false;
 bool LED_mode = true;
+byte modifier_order = 0;
 
 
 #include "analog_input.h"
@@ -154,6 +155,7 @@ int8_t midi_octave = 0;
 int8_t modifier_permanent_transpose = 0;
 int8_t modifier_temporary_transpose = 0;
 byte current_modifier = 0;
+String modifier_orders[2] = { "A->C", "C->A" };
 
 
 
@@ -268,7 +270,6 @@ void setup() {
   for (int i = 0; i < 6; i++) {
     modifiers_notes[i].load_arp(i % N_ARP);
     modifiers_notes[i].load_chord(i % N_CHORD);
-    modifiers_notes[i].set_mode(global_mode);
     modifiers_notes[i].set_permanent_transpose(0);
     modifiers_notes[i].set_temporary_transpose(0);
   }
@@ -488,7 +489,6 @@ void loop() {
     modifier_temporary_transpose = 0;
     for (byte i = 0; i < 6; i++)
     {
-      modifiers_notes[i].set_mode(global_mode);
       modifier_permanent_transpose += modifiers_notes[i].get_permanent_transpose();
       modifier_temporary_transpose += modifiers_notes[i].get_temporary_transpose();
       if (modifiers_notes[i].get_action() == MODIFIER_PERMANENT_TRANSPOSE && modifiers[i]->has_been_released())

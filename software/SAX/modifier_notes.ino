@@ -4,11 +4,6 @@
 
 modifier_note::modifier_note() {}
 
-void modifier_note::set_mode(byte _mode)
-{
-  mode = _mode;
-}
-
 void modifier_note::set_action(byte _action)
 {
   action = _action;
@@ -131,22 +126,19 @@ bool modifier_note::apply(byte * note, byte * previous_note)
     if (note[i] != 0) note[i] += permanent_transpose + temporary_transpose;
   }
 
-  if (mode == MODE_EWI)
+  if (action == MODIFIER_ARP && arp.is_started())
   {
-    if (action == MODIFIER_ARP && arp.is_started())
-    {
-      arp.change(note[0]);
-      note[0] = arp.next();
-    }
-
-    if (action == MODIFIER_CHORD && currently_pressed)
-    {
-      _chord.apply(note, previous_note);
-      return true;
-    }
-
-    if ((action == MODIFIER_CHORD || action == MODIFIER_ARP) && (pressed_event || released_event)) return true;
+    arp.change(note[0]);
+    note[0] = arp.next();
   }
+
+  if (action == MODIFIER_CHORD && currently_pressed)
+  {
+    _chord.apply(note, previous_note);
+    return true;
+  }
+
+  if ((action == MODIFIER_CHORD || action == MODIFIER_ARP) && (pressed_event || released_event)) return true;
 
   return false;
 }

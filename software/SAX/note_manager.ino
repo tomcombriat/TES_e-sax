@@ -46,24 +46,32 @@ bool note_manager::update() {
 #include NOTE_MAPPING
 
   bool modified = false;
-  int last_in_chord = -1;
-  unsigned long last_time = 0;
 
-  for (byte i = 0; i < 6; i++)
+  if (global_mode != MODE_NORMAL)
   {
-    modifiers_notes[i].set_mode(global_mode);
-    if (modifiers_notes[i].get_action() == MODIFIER_CHORD && modifiers_notes[i].is_pressed() && modifiers_notes[i].get_last_press_time() > last_time)
+    if (modifier_order == 0)
     {
-      last_time = modifiers_notes[i].get_last_press_time();
-      last_in_chord = i;
+      for (byte i = 0; i < 6; i++)
+      {
+        if (modifiers_notes[i].get_action() != MODIFIER_CHORD) modified = modifiers_notes[i].apply(note, previous_note) || modified;
+      }
+      for (byte i = 0; i < 6; i++)
+      {
+        if (modifiers_notes[i].get_action() == MODIFIER_CHORD) modified = modifiers_notes[i].apply(note, previous_note) || modified;
+      }
+    }
+    else
+    {
+      for (byte i = 0; i < 6; i++)
+      {
+        if (modifiers_notes[i].get_action() != MODIFIER_ARP) modified = modifiers_notes[i].apply(note, previous_note) || modified;
+      }
+      for (byte i = 0; i < 6; i++)
+      {
+        if (modifiers_notes[i].get_action() == MODIFIER_ARP) modified = modifiers_notes[i].apply(note, previous_note) || modified;
+      }
     }
   }
-
-  for (byte i = 0; i < 6; i++)
-  {
-    if (modifiers_notes[i].get_action() != MODIFIER_CHORD) modified = modifiers_notes[i].apply(note, previous_note) || modified;
-  }
-  if (last_in_chord != -1) modified = modifiers_notes[last_in_chord].apply(note, previous_note) || modified;
 
   for (byte i = 0; i < POLYPHONY; i++) 
   {

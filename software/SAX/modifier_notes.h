@@ -23,8 +23,6 @@ class modifier_note
   public:
     modifier_note();
 
-    void set_mode(byte _mode);
-
     void set_action(byte _action);
     void set_value(int8_t _modifier);
     byte get_action();
@@ -60,7 +58,6 @@ class modifier_note
     int8_t value = 0;
     int8_t temporary_transpose = 0;
     int8_t permanent_transpose = 0;
-    byte mode = 0;
     bool currently_pressed = false;
     bool pressed_event = false;
     bool released_event = false;
