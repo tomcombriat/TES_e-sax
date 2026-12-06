@@ -113,7 +113,7 @@ void preset_save(byte i)
   EEPROM.write(i * N_presets_parameters + 20, static_cast<byte> (Y_CC.get_control()));
   EEPROM.write(i * N_presets_parameters + 21, static_cast<byte> (breath_CC.get_control()));
   EEPROM.write(i * N_presets_parameters + 22, static_cast<byte> (pitchbend_amp_CC.get_control()));
-  EEPROM.write(i * N_presets_parameters + 23, static_cast<byte> (X_CC.get_biais()));
+  EEPROM.write(i * N_presets_parameters + 23, static_cast<byte> ((modifier_order << 7) + (X_CC.get_biais() & 0b01111111)));
 
 }
 
@@ -205,7 +205,8 @@ void preset_recall(byte i)
   data = EEPROM.read( i * N_presets_parameters + 22);
   pitchbend_amp_CC.set_control(static_cast<byte>(data));
   data = EEPROM.read( i * N_presets_parameters + 23);
-  X_CC.set_biais(static_cast<byte>(data));
+  modifier_order = bool(data & 0b10000000);
+  X_CC.set_biais(static_cast<byte>(data & 0b01111111));
   X_CC.update();
 
 
