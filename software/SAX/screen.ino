@@ -281,11 +281,11 @@ void screen::draw_standby_screen(int8_t & _octave, int8_t& _transpose, byte _glo
       display.print(tempo);
       display.setTextSize(2);
       display.setCursor(60, 20);
-      display.print(arp[0].get_name());  // getting out of my logic… bah.
+      display.print(modifiers_notes.get_arp(0)->get_name());  // getting out of my logic… bah.
       display.setCursor(75, 28);
-      display.print(arp[1].get_name());
+      display.print(modifiers_notes.get_arp(1)->get_name());
       display.setCursor(60, 36);
-      display.print(arp[2].get_name());
+      display.print(modifiers_notes.get_arp(2)->get_name());
     }
 
     if (global_mode == MODE_ARPEGIO_RAND)
@@ -294,33 +294,33 @@ void screen::draw_standby_screen(int8_t & _octave, int8_t& _transpose, byte _glo
       display.print(tempo);
       display.setTextSize(2);
       display.setCursor(60, 20);
-      display.print(arp[0].get_name());  // getting out of my logic… bah.
+      display.print(modifiers_notes.get_arp(0)->get_name());  // getting out of my logic… bah.
       display.setCursor(75, 28);
-      display.print(arp[1].get_name());
+      display.print(modifiers_notes.get_arp(1)->get_name());
       display.setCursor(60, 36);
-      display.print(arp[2].get_name());
+      display.print(modifiers_notes.get_arp(2)->get_name());
     }
 
     else if (global_mode == MODE_EWI)
     {
       display.setTextSize(1);
       display.setCursor(60, 20);
-      display.print(normal_up_modifier);  // getting out of my logic… bah.
+      display.print(modifiers_notes.get_modifier(0));  // getting out of my logic… bah.
       display.setCursor(68, 28);
-      display.print(normal_mid_modifier);
+      display.print(modifiers_notes.get_modifier(1));
       display.setCursor(60, 36);
-      display.print(normal_down_modifier);
+      display.print(modifiers_notes.get_modifier(2));
     }
 
     else if (global_mode == MODE_CHORD)
     {
       display.setTextSize(2);
       display.setCursor(60, 20);
-      display.print(chords[0].get_name());  // getting out of my logic… bah.
+      display.print(modifiers_notes.get_chord(0)->get_name());  // getting out of my logic… bah.
       display.setCursor(75, 28);
-      display.print(chords[1].get_name());
+      display.print(modifiers_notes.get_chord(1)->get_name());
       display.setCursor(60, 36);
-      display.print(chords[2].get_name());
+      display.print(modifiers_notes.get_chord(2)->get_name());
     }
     display.setTextSize(3);
     display.setCursor(40, 25);

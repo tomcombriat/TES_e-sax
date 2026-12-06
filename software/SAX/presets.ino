@@ -1,6 +1,7 @@
 #include "presets.h"
 #include "arpegio_mono.h"
 #include "chord.h"
+#include "modifier_notes.h"
 #include "midi_cc.h"
 
 /*
@@ -96,9 +97,9 @@ void preset_save(byte i)
   EEPROM.write(i * N_presets_parameters + 4, static_cast<byte> (breath.get_sensitivity()));
   EEPROM.write(i * N_presets_parameters + 5, static_cast<byte> (breath.get_curvature()));
   EEPROM.write(i * N_presets_parameters + 6, static_cast<byte> (pitchbend_enable + (dynamic_velocity << 1) + (delta_mode << 2) + (HQ_breath << 3) + (LED_mode<<4)+(replacing_chord<<5)));
-  EEPROM.write(i * N_presets_parameters + 7, static_cast<byte> (normal_up_modifier));
-  EEPROM.write(i * N_presets_parameters + 8, static_cast<byte> (normal_mid_modifier));
-  EEPROM.write(i * N_presets_parameters + 9, static_cast<byte> (normal_down_modifier));
+  EEPROM.write(i * N_presets_parameters + 7, static_cast<byte> (modifiers_notes.get_modifier(0)));
+  EEPROM.write(i * N_presets_parameters + 8, static_cast<byte> (modifiers_notes.get_modifier(1)));
+  EEPROM.write(i * N_presets_parameters + 9, static_cast<byte> (modifiers_notes.get_modifier(2)));
   EEPROM.write(i * N_presets_parameters + 10, static_cast<byte> (selected_chord[0]));
   EEPROM.write(i * N_presets_parameters + 11, static_cast<byte> (selected_chord[1]));
   EEPROM.write(i * N_presets_parameters + 12, static_cast<byte> (selected_chord[2]));
@@ -126,6 +127,10 @@ void preset_recall(byte i)
   midi_transpose = static_cast<int8_t>(data);
   data = EEPROM.read( i * N_presets_parameters + 2);
   midi_octave = static_cast<int8_t>(data);
+  modifier_permanent_transpose = midi_octave * 12;
+  modifier_temporary_transpose = 0;
+  modifiers_notes.set_permanent_transpose(modifier_permanent_transpose + midi_transpose);
+  modifiers_notes.set_temporary_transpose(modifier_temporary_transpose);
   data = EEPROM.read( i * N_presets_parameters + 3);
   global_mode = static_cast<byte>(data);
   data = EEPROM.read( i * N_presets_parameters + 4);
@@ -154,11 +159,11 @@ void preset_recall(byte i)
 
 
   data =  EEPROM.read( i * N_presets_parameters + 7);
-  normal_up_modifier = static_cast<int8_t>(data);
+  modifiers_notes.set_modifier(0, static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 8);
-  normal_mid_modifier = static_cast<int8_t>(data);
+  modifiers_notes.set_modifier(1, static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 9);
-  normal_down_modifier = static_cast<int8_t>(data);
+  modifiers_notes.set_modifier(2, static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 10);
   selected_chord[0] = static_cast<uint8_t>(data);
   data = EEPROM.read( i * N_presets_parameters + 11);
@@ -193,8 +198,8 @@ void preset_recall(byte i)
   midi_channel_chords=static_cast<byte>(data);
 
 
-  for (int j = 0; j < 3; j++) arp[j].set_notes(arp_N[selected_arp[j]], arp_times[selected_arp[j]], arp_notes[selected_arp[j]], arp_name[selected_arp[j]], arp_long_names[selected_arp[j]]);
-  for (int j = 0; j < 3; j++) chords[j].set_notes(chord_N[selected_chord[j]],  chord_notes[selected_chord[j]], chord_name[selected_chord[j]], chord_long_names[selected_chord[j]]);
+  for (int j = 0; j < 3; j++) modifiers_notes.set_arp(j, arp_N[selected_arp[j]], arp_times[selected_arp[j]], arp_notes[selected_arp[j]], arp_name[selected_arp[j]], arp_long_names[selected_arp[j]]);
+  for (int j = 0; j < 3; j++) modifiers_notes.set_chord(j, chord_N[selected_chord[j]],  chord_notes[selected_chord[j]], chord_name[selected_chord[j]], chord_long_names[selected_chord[j]]);
   //breath.set_scaling_factor(((breath_sensitivity * 0.1) + 1) * 127 / 2000.);
 
 

@@ -12,7 +12,7 @@ class chord
     void  set_notes(unsigned int N, int * _notes);
     void  set_notes(unsigned int N, int * _notes, char _name);
     void  set_notes(unsigned int N, int * _notes, char _name, String * _long_name);
-    void apply(byte * note);
+    void apply(byte * note, byte * previous_note);
     char get_name();
     String * get_long_name();
     unsigned int get_N_notes();

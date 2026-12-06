@@ -31,7 +31,7 @@ void chord::set_notes(unsigned int N, int * _notes, char _name, String * _long_n
   long_name = _long_name;
 }
 
-void chord::apply(byte * note)
+void chord::apply(byte * note, byte * previous_note)
 {
   for (unsigned int i = 1; i < N_notes; i++)
   {

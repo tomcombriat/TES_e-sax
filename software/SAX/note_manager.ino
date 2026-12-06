@@ -23,6 +23,14 @@ note_manager::note_manager() {
 
 bool note_manager::update() {
   unsigned int current_touch = read_shift_regs();
+
+  octave.manual_input(bool(current_touch & 0b000000000000000000000001));
+  modifier_up.manual_input(bool(current_touch & 0b000000000000000100000000));
+  modifier_mid.manual_input(bool(current_touch & 0b000000000000001000000000));
+  modifier_down.manual_input(bool(current_touch & 0b000000000000010000000000));
+  modifier_sub_up.manual_input(bool(current_touch & 0b000000000000100000000000));
+  modifier_sub_down.manual_input(bool(current_touch & 0b000000000001000000000000));
+
   down_menu.manual_input(0);
   right_menu.manual_input(0);
   left_menu.manual_input(0);
@@ -36,11 +44,16 @@ bool note_manager::update() {
   }
 
 #include NOTE_MAPPING
-for (byte i = 0; i < POLYPHONY; i++) 
-{
-  if (previous_note[i]!=note[i]) return true;
-}
-  return false;
+
+  modifiers_notes.set_mode(global_mode);
+
+  bool modified = modifiers_notes.apply(note, previous_note, modifiers, replacing_chord);
+
+  for (byte i = 0; i < POLYPHONY; i++) 
+  {
+    if (previous_note[i] != note[i]) return true;
+  }
+  return modified;
 }
 
 
