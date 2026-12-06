@@ -14,7 +14,7 @@
 
 
 
-int N_entry = 18;
+int N_entry = 19;
 int current_entry = 0;
 String transpose_notes[12] = {":C", ":C#", ":D", ":D#", ":E", ":F", ":F#", ":G", ":G#", ":A", ":A#", ":B"};
 //char arp_mode[4] = {'N', 'A', 'C', 'R'};
@@ -246,24 +246,30 @@ void menu()
         break;
 
       case 18:
+        ssd.draw_title_value("Mod order", modifier_orders[modifier_order]);
+        modifier_order += up;
+        if (modifier_order > 1) modifier_order = 0;
+        break;
+
+      case 19:
         ssd.draw_title_value("Tempo", (int) tap.get_tempo());
         tap.set_tempo(tap.get_tempo() + up);
         break;
 
-      case 19:
+      case 20:
         ssd.draw_title_value("Crazy tempo", "?!");
         if (up != 0) tap.set_tempo(400);
         break;
 
 
-      case 20:
-        ssd.draw_title_value("Modifier", current_modifier + 1);
-        current_modifier += up;
-        if (current_modifier > 5) current_modifier = 0;
-        break;
-
       case 21:
-        ssd.draw_title_value("Type", modifiers_notes[current_modifier].get_action_name());
+      case 23:
+      case 25:
+      case 27:
+      case 29:
+      case 31:
+        current_modifier = (current_entry - 21) / 2;
+        ssd.draw_title_value("Mod" + String(current_modifier), modifiers_notes[current_modifier].get_action_name());
         if (up != 0)
         {
           byte action = modifiers_notes[current_modifier].get_action();
@@ -274,9 +280,15 @@ void menu()
         break;
 
       case 22:
+      case 24:
+      case 26:
+      case 28:
+      case 30:
+      case 32:
+        current_modifier = (current_entry - 22) / 2;
         if (modifiers_notes[current_modifier].get_action() == MODIFIER_CHORD)
         {
-          ssd.draw_title_value("Value", modifiers_notes[current_modifier].get_display_name());
+          ssd.draw_title_value("Mod" + String(current_modifier), modifiers_notes[current_modifier].get_display_name());
           int value = modifiers_notes[current_modifier].get_value() + up;
           if (value < 0) value = N_CHORD - 1;
           if (value >= N_CHORD) value = 0;
@@ -284,7 +296,7 @@ void menu()
         }
         else if (modifiers_notes[current_modifier].get_action() == MODIFIER_ARP)
         {
-          ssd.draw_title_value("Value", modifiers_notes[current_modifier].get_display_name());
+          ssd.draw_title_value("Mod" + String(current_modifier), modifiers_notes[current_modifier].get_display_name());
           int value = modifiers_notes[current_modifier].get_value() + up;
           if (value < 0) value = N_ARP - 1;
           if (value >= N_ARP) value = 0;
@@ -292,7 +304,7 @@ void menu()
         }
         else
         {
-          ssd.draw_title_value("Value", modifiers_notes[current_modifier].get_value());
+          ssd.draw_title_value("Mod" + String(current_modifier), modifiers_notes[current_modifier].get_value());
           modifiers_notes[current_modifier].set_value(modifiers_notes[current_modifier].get_value() + up);
         }
         break;
@@ -311,26 +323,30 @@ void menu()
     }
 
 
-    if (global_mode == MODE_NORMAL) N_entry = 18;
-    else N_entry = 23;
+    if (global_mode == MODE_NORMAL) N_entry = 19;
+    else N_entry = 33;
 
     if (current_entry < 0) current_entry = N_entry - 1;
     if (current_entry >= N_entry) current_entry = 0;
     joy_SW.update();
     if (joy_SW.has_been_released_after_long_press()) exit = true;
 
-    if (octave.is_pressed()) current_entry = 0;
     if (global_mode != MODE_NORMAL)
     {
-      if (modifier_up.has_been_released()) current_entry = 20;
-      if (modifier_mid.has_been_released()) current_entry = 21;
-      if (modifier_down.has_been_released()) current_entry = 22;
-
+      if (modifier_up.has_been_pressed()) current_entry = 21;
+      if (modifier_mid.has_been_pressed()) current_entry = 23;
+      if (modifier_down.has_been_pressed()) current_entry = 25;
+      if (modifier_sub_up.has_been_pressed()) current_entry = 27;
+      if (modifier_sub_down.has_been_pressed()) current_entry = 29;
+      if (octave.has_been_pressed()) current_entry = 31;
     }
-    else if (modifier_up.has_been_released() || modifier_mid.has_been_released() || modifier_down.has_been_released()) current_entry = 12;
-
-    if (modifier_sub_up.has_been_released()) current_entry = 13;
-    if (modifier_sub_down.has_been_released()) current_entry = 14;
+    else
+    {
+      if (octave.is_pressed()) current_entry = 0;
+      else if (modifier_up.has_been_released() || modifier_mid.has_been_released() || modifier_down.has_been_released()) current_entry = 12;
+      if (modifier_sub_up.has_been_released()) current_entry = 13;
+      if (modifier_sub_down.has_been_released()) current_entry = 14;
+    }
 
   }
 

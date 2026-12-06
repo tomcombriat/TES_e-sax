@@ -275,44 +275,46 @@ void screen::draw_standby_screen(int8_t & _octave, int8_t& _transpose, byte _glo
     display.setCursor(100, 30);
     display.print(transpose);
 
-    if (global_mode == MODE_EWI)
-    {
-      display.setTextSize(1);
-      display.setCursor(52, 16);
-      display.print(modifiers_notes[0].get_action_name());
-      display.print(":");
-      if (modifiers_notes[0].get_display_name() != 0) display.print(modifiers_notes[0].get_display_name());
-      else display.print(modifiers_notes[0].get_value());
-      display.setCursor(52, 24);
-      display.print(modifiers_notes[1].get_action_name());
-      display.print(":");
-      if (modifiers_notes[1].get_display_name() != 0) display.print(modifiers_notes[1].get_display_name());
-      else display.print(modifiers_notes[1].get_value());
-      display.setCursor(52, 32);
-      display.print(modifiers_notes[2].get_action_name());
-      display.print(":");
-      if (modifiers_notes[2].get_display_name() != 0) display.print(modifiers_notes[2].get_display_name());
-      else display.print(modifiers_notes[2].get_value());
-      display.setCursor(52, 40);
-      display.print(modifiers_notes[3].get_action_name());
-      display.print(":");
-      if (modifiers_notes[3].get_display_name() != 0) display.print(modifiers_notes[3].get_display_name());
-      else display.print(modifiers_notes[3].get_value());
-      display.setCursor(88, 16);
-      display.print(modifiers_notes[4].get_action_name());
-      display.print(":");
-      if (modifiers_notes[4].get_display_name() != 0) display.print(modifiers_notes[4].get_display_name());
-      else display.print(modifiers_notes[4].get_value());
-      display.setCursor(88, 24);
-      display.print(modifiers_notes[5].get_action_name());
-      display.print(":");
-      if (modifiers_notes[5].get_display_name() != 0) display.print(modifiers_notes[5].get_display_name());
-      else display.print(modifiers_notes[5].get_value());
-    }
-
     display.setTextSize(3);
     display.setCursor(40, 25);
     display.print(global_modes[global_mode]);
+    if (global_mode == MODE_EWI)
+    {
+      display.setTextSize(1);
+      display.setCursor(28, 0);
+      display.print(modifier_orders[modifier_order]);
+
+      display.setCursor(34, 16);
+      display.print("1");
+      if (modifiers_notes[0].get_display_name() != 0) display.print(modifiers_notes[0].get_display_name());
+      else display.print(modifiers_notes[0].get_value());
+      display.setCursor(34, 24);
+      display.print("2");
+      if (modifiers_notes[1].get_display_name() != 0) display.print(modifiers_notes[1].get_display_name());
+      else display.print(modifiers_notes[1].get_value());
+      display.setCursor(34, 32);
+      display.print("3");
+      if (modifiers_notes[2].get_display_name() != 0) display.print(modifiers_notes[2].get_display_name());
+      else display.print(modifiers_notes[2].get_value());
+      display.setCursor(34, 40);
+      display.print("4");
+      if (modifiers_notes[3].get_display_name() != 0) display.print(modifiers_notes[3].get_display_name());
+      else display.print(modifiers_notes[3].get_value());
+      display.setCursor(52, 16);
+      display.print("5");
+      if (modifiers_notes[4].get_display_name() != 0) display.print(modifiers_notes[4].get_display_name());
+      else display.print(modifiers_notes[4].get_value());
+      display.setCursor(52, 24);
+      display.print("6");
+      if (modifiers_notes[5].get_display_name() != 0) display.print(modifiers_notes[5].get_display_name());
+      else display.print(modifiers_notes[5].get_value());
+      display.setCursor(52, 32);
+      display.print("su");
+      display.setCursor(52, 40);
+      display.print("sd");
+      display.setCursor(70, 16);
+      display.print("o");
+    }
 
     // Battery
     display.drawFastHLine(78,0, 18,1);
