@@ -275,53 +275,41 @@ void screen::draw_standby_screen(int8_t & _octave, int8_t& _transpose, byte _glo
     display.setCursor(100, 30);
     display.print(transpose);
 
-    if (global_mode == MODE_ARPEGIO)
-    {
-      display.setCursor(35, 0);
-      display.print(tempo);
-      display.setTextSize(2);
-      display.setCursor(60, 20);
-      display.print(modifiers_notes.get_arp(0)->get_name());  // getting out of my logic… bah.
-      display.setCursor(75, 28);
-      display.print(modifiers_notes.get_arp(1)->get_name());
-      display.setCursor(60, 36);
-      display.print(modifiers_notes.get_arp(2)->get_name());
-    }
-
-    if (global_mode == MODE_ARPEGIO_RAND)
-    {
-      display.setCursor(35, 0);
-      display.print(tempo);
-      display.setTextSize(2);
-      display.setCursor(60, 20);
-      display.print(modifiers_notes.get_arp(0)->get_name());  // getting out of my logic… bah.
-      display.setCursor(75, 28);
-      display.print(modifiers_notes.get_arp(1)->get_name());
-      display.setCursor(60, 36);
-      display.print(modifiers_notes.get_arp(2)->get_name());
-    }
-
-    else if (global_mode == MODE_EWI)
+    if (global_mode == MODE_EWI)
     {
       display.setTextSize(1);
-      display.setCursor(60, 20);
-      display.print(modifiers_notes.get_modifier(0));  // getting out of my logic… bah.
-      display.setCursor(68, 28);
-      display.print(modifiers_notes.get_modifier(1));
-      display.setCursor(60, 36);
-      display.print(modifiers_notes.get_modifier(2));
+      display.setCursor(52, 16);
+      display.print(modifiers_notes[0].get_action_name());
+      display.print(":");
+      if (modifiers_notes[0].get_display_name() != 0) display.print(modifiers_notes[0].get_display_name());
+      else display.print(modifiers_notes[0].get_value());
+      display.setCursor(52, 24);
+      display.print(modifiers_notes[1].get_action_name());
+      display.print(":");
+      if (modifiers_notes[1].get_display_name() != 0) display.print(modifiers_notes[1].get_display_name());
+      else display.print(modifiers_notes[1].get_value());
+      display.setCursor(52, 32);
+      display.print(modifiers_notes[2].get_action_name());
+      display.print(":");
+      if (modifiers_notes[2].get_display_name() != 0) display.print(modifiers_notes[2].get_display_name());
+      else display.print(modifiers_notes[2].get_value());
+      display.setCursor(52, 40);
+      display.print(modifiers_notes[3].get_action_name());
+      display.print(":");
+      if (modifiers_notes[3].get_display_name() != 0) display.print(modifiers_notes[3].get_display_name());
+      else display.print(modifiers_notes[3].get_value());
+      display.setCursor(88, 16);
+      display.print(modifiers_notes[4].get_action_name());
+      display.print(":");
+      if (modifiers_notes[4].get_display_name() != 0) display.print(modifiers_notes[4].get_display_name());
+      else display.print(modifiers_notes[4].get_value());
+      display.setCursor(88, 24);
+      display.print(modifiers_notes[5].get_action_name());
+      display.print(":");
+      if (modifiers_notes[5].get_display_name() != 0) display.print(modifiers_notes[5].get_display_name());
+      else display.print(modifiers_notes[5].get_value());
     }
 
-    else if (global_mode == MODE_CHORD)
-    {
-      display.setTextSize(2);
-      display.setCursor(60, 20);
-      display.print(modifiers_notes.get_chord(0)->get_name());  // getting out of my logic… bah.
-      display.setCursor(75, 28);
-      display.print(modifiers_notes.get_chord(1)->get_name());
-      display.setCursor(60, 36);
-      display.print(modifiers_notes.get_chord(2)->get_name());
-    }
     display.setTextSize(3);
     display.setCursor(40, 25);
     display.print(global_modes[global_mode]);

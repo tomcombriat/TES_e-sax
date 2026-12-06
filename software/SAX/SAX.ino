@@ -16,12 +16,9 @@
 
 
 enum modes { MODE_NORMAL,
-             MODE_EWI,
-             MODE_ARPEGIO,
-             MODE_CHORD,
-             MODE_ARPEGIO_RAND };
+             MODE_EWI };
 
-char global_modes[5] = { 'N', 'E', 'A', 'C', 'R' };
+char global_modes[2] = { 'N', 'E' };
 
 /****************************/
 /******* STATE **************/
@@ -32,7 +29,6 @@ bool played = false;
 bool pitchbend_enable = false;
 bool dynamic_velocity = true;
 bool HQ_breath = false;
-bool replacing_chord = true;
 bool LED_mode = true;
 
 
@@ -125,7 +121,8 @@ TES_Button up_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button down_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button right_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button left_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
-TES_Button *modifiers[3] = { &modifier_up, &modifier_mid, &modifier_down };
+TES_Button *modifiers[6] = { &modifier_up, &modifier_mid, &modifier_down, &modifier_sub_up, &modifier_sub_down, &octave };
+modifier_note modifiers_notes[6];
 TES_Button up_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button down_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 
@@ -156,6 +153,7 @@ int8_t midi_transpose = 0;
 int8_t midi_octave = 0;
 int8_t modifier_permanent_transpose = 0;
 int8_t modifier_temporary_transpose = 0;
+byte current_modifier = 0;
 
 
 
@@ -184,9 +182,6 @@ tap_tempo tap;
 /************************/
 /******** ARPS **********/
 /************************/
-modifier_notes modifiers_notes;
-uint8_t selected_arp[3] = { 0, 1, 2 };
-uint8_t selected_chord[3] = { 0, 1, 2 };
 
 
 /************************/
@@ -261,13 +256,22 @@ void setup() {
   strip.begin();  // initialize strip (required!)
   strand.splash();
   delay(200);
-  for (int i = 0; i < 3; i++) modifiers_notes.set_arp(i, arp_N[i], arp_times[i], arp_notes[i], arp_name[i], arp_long_names[i]);
-  for (int i = 0; i < 3; i++) modifiers_notes.set_chord(i, chord_N[i], chord_notes[i], chord_name[i], chord_long_names[i]);
-  modifiers_notes.set_modifier(0, +1);
-  modifiers_notes.set_modifier(1, -1);
-  modifiers_notes.set_modifier(2, +7);
-  modifiers_notes.set_permanent_transpose(0);
-  modifiers_notes.set_temporary_transpose(0);
+  for (int i = 0; i < 6; i++) modifiers_notes[i].set_action(MODIFIER_DISABLED);
+  for (int i = 0; i < 6 && i < 3; i++) modifiers_notes[i].set_action(MODIFIER_CHORD);
+  modifiers_notes[3].set_action(MODIFIER_PERMANENT_TRANSPOSE);
+  modifiers_notes[4].set_action(MODIFIER_PERMANENT_TRANSPOSE);
+  modifiers_notes[5].set_action(MODIFIER_TEMPORARY_TRANSPOSE);
+  for (int i = 0; i < 3; i++) modifiers_notes[i].set_value(i);
+  modifiers_notes[3].set_value(+12);
+  modifiers_notes[4].set_value(-12);
+  modifiers_notes[5].set_value(+12);
+  for (int i = 0; i < 6; i++) {
+    modifiers_notes[i].load_arp(i % N_ARP);
+    modifiers_notes[i].load_chord(i % N_CHORD);
+    modifiers_notes[i].set_mode(global_mode);
+    modifiers_notes[i].set_permanent_transpose(0);
+    modifiers_notes[i].set_temporary_transpose(0);
+  }
 
 
   //joy_X.set_invert(true);
@@ -349,8 +353,6 @@ void loop() {
   */
 
   // Serial.println(breath.value());
-  if ((global_mode == MODE_ARPEGIO || global_mode == MODE_ARPEGIO_RAND) && tap.has_change())
-    modifiers_notes.set_tempo(tap.get_tempo_time());  // update tempo of arpegiators
 
 
   /***********************************
@@ -402,7 +404,9 @@ void loop() {
       //else break;
     }
     played = true;
-    modifiers_notes.update(&octave, &modifier_sub_up, &modifier_sub_down, modifiers, false);
+    for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_pressed()) modifiers_notes[i].pressed();
+    for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_released()) modifiers_notes[i].released();
+    for (byte i = 0; i < 6; i++) modifiers_notes[i].update_pressed(modifiers[i]->is_pressed());
   }
 
 
@@ -421,12 +425,6 @@ void loop() {
   }
 
 
-  if (global_mode == MODE_ARPEGIO || global_mode == MODE_ARPEGIO_RAND)  // NEW: to catch that, sometimes, arp stops on a silent note (arp 1, 2, 3, 4)
-  {
-    if (breath.value() == 0) {
-      modifiers_notes.stop();
-    }
-  }
 
 
 
@@ -449,10 +447,7 @@ void loop() {
 
   X_CC.update();
   if (pitchbend_enable) PB.update();
-  else if (Y_CC.update()) {
-    if (Y_CC.get_control() == 72)  // ARP smaller duration time binded to this midi CC
-      modifiers_notes.set_sustain_scaling(Y_CC.get_value());
-  }
+  else Y_CC.update();
 
 
 
@@ -486,17 +481,21 @@ void loop() {
             MODIFIERS
   */
   if (global_mode != MODE_NORMAL) {
-    modifiers_notes.update(&octave, &modifier_sub_up, &modifier_sub_down, modifiers, played);
-    if (modifier_sub_up.has_been_released()) {
-      midi_octave += 1;
-      modifier_permanent_transpose += 12;
+    for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_pressed()) modifiers_notes[i].pressed();
+    for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_released()) modifiers_notes[i].released();
+    for (byte i = 0; i < 6; i++) modifiers_notes[i].update_pressed(modifiers[i]->is_pressed());
+    modifier_permanent_transpose = 0;
+    modifier_temporary_transpose = 0;
+    for (byte i = 0; i < 6; i++)
+    {
+      modifiers_notes[i].set_mode(global_mode);
+      modifier_permanent_transpose += modifiers_notes[i].get_permanent_transpose();
+      modifier_temporary_transpose += modifiers_notes[i].get_temporary_transpose();
+      if (modifiers_notes[i].get_action() == MODIFIER_PERMANENT_TRANSPOSE && modifiers[i]->has_been_released())
+      {
+        if (modifiers_notes[i].get_value() % 12 == 0) midi_octave += modifiers_notes[i].get_value() / 12;
+      }
     }
-    if (modifier_sub_down.has_been_released()) {
-      midi_octave -= 1;
-      modifier_permanent_transpose -= 12;
-    }
-    if (octave.has_been_pressed()) modifier_temporary_transpose += 12;
-    if (octave.has_been_released()) modifier_temporary_transpose -= 12;
   }
 
 

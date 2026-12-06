@@ -1,8 +1,6 @@
 #ifndef _modifier_notes_
 #define _modifier_notes_
 
-#include <TES_Button.h>
-
 
 /*
       Combriat 2018, 2019, 2020, 2026
@@ -10,50 +8,64 @@
       This code is under GPL3
 
 
-      This is the include file for the class managing modifiers notes:
-      arpegiators, chords and transpositions
+      This is the include file for the class managing one modifier note
 */
 
 
+enum modifier_action { MODIFIER_DISABLED,
+                       MODIFIER_CHORD,
+                       MODIFIER_ARP,
+                       MODIFIER_TEMPORARY_TRANSPOSE,
+                       MODIFIER_PERMANENT_TRANSPOSE };
 
-class modifier_notes
+class modifier_note
 {
   public:
-    modifier_notes();
+    modifier_note();
 
     void set_mode(byte _mode);
 
-    void set_arp(unsigned int i, unsigned int N, float * times, int * notes);
-    void set_arp(unsigned int i, unsigned int N, float * times, int * notes, char _name);
-    void set_arp(unsigned int i, unsigned int N, float * times, int * notes, char _name, String * l_name);
+    void set_action(byte _action);
+    void set_value(int8_t _modifier);
+    byte get_action();
+    int8_t get_value();
+    String get_action_name();
+    char get_display_name();
 
-    void set_chord(unsigned int i, unsigned int N, int * _notes);
-    void set_chord(unsigned int i, unsigned int N, int * _notes, char _name);
-    void set_chord(unsigned int i, unsigned int N, int * _notes, char _name, String * _long_name);
-
-    void set_modifier(unsigned int i, int8_t _modifier);
     void set_temporary_transpose(int8_t _temporary_transpose);
     void set_permanent_transpose(int8_t _permanent_transpose);
-    void update(TES_Button * _octave, TES_Button * _modifier_sub_up, TES_Button * _modifier_sub_down, TES_Button * * _modifiers, bool _played);
-    void set_tempo(unsigned long _tempo);
-    void set_sustain_scaling(int _sustain_scaling);
+    int8_t get_temporary_transpose();
+    int8_t get_permanent_transpose();
 
-    bool apply(byte * note, byte * previous_note, TES_Button * * _modifiers, bool _replacing_chord);
+    void pressed();
+    void released();
+    void update_pressed(bool _pressed);
+    bool has_been_pressed();
+    bool has_been_released();
+    bool is_pressed();
+    unsigned long get_last_press_time();
+
+    bool apply(byte * note, byte * previous_note);
     void stop();
 
-    arpegio_mono * get_arp(unsigned int i);
-    chord * get_chord(unsigned int i);
-    int8_t get_modifier(unsigned int i);
+    void set_arp(unsigned int N, float * times, int * notes, char _name, String * l_name);
+    void set_chord(unsigned int N, int * _notes, char _name, String * _long_name);
+    void load_arp(unsigned int selected);
+    void load_chord(unsigned int selected);
 
   private:
-    arpegio_mono arps[3];
-    chord chords[3];
-    int8_t modifiers[3] = {+1, -1, +7};
+    arpegio_mono arp;
+    chord _chord;
+    byte action = MODIFIER_DISABLED;
+    int8_t value = 0;
     int8_t temporary_transpose = 0;
     int8_t permanent_transpose = 0;
     byte mode = 0;
+    bool currently_pressed = false;
+    bool pressed_event = false;
+    bool released_event = false;
+    unsigned long last_press_time = 0;
 };
-
 
 
 #endif

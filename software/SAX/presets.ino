@@ -96,24 +96,24 @@ void preset_save(byte i)
   EEPROM.write(i * N_presets_parameters + 3, static_cast<byte> (global_mode));
   EEPROM.write(i * N_presets_parameters + 4, static_cast<byte> (breath.get_sensitivity()));
   EEPROM.write(i * N_presets_parameters + 5, static_cast<byte> (breath.get_curvature()));
-  EEPROM.write(i * N_presets_parameters + 6, static_cast<byte> (pitchbend_enable + (dynamic_velocity << 1) + (delta_mode << 2) + (HQ_breath << 3) + (LED_mode<<4)+(replacing_chord<<5)));
-  EEPROM.write(i * N_presets_parameters + 7, static_cast<byte> (modifiers_notes.get_modifier(0)));
-  EEPROM.write(i * N_presets_parameters + 8, static_cast<byte> (modifiers_notes.get_modifier(1)));
-  EEPROM.write(i * N_presets_parameters + 9, static_cast<byte> (modifiers_notes.get_modifier(2)));
-  EEPROM.write(i * N_presets_parameters + 10, static_cast<byte> (selected_chord[0]));
-  EEPROM.write(i * N_presets_parameters + 11, static_cast<byte> (selected_chord[1]));
-  EEPROM.write(i * N_presets_parameters + 12, static_cast<byte> (selected_chord[2]));
-  EEPROM.write(i * N_presets_parameters + 13, static_cast<byte> (selected_arp[0]));
-  EEPROM.write(i * N_presets_parameters + 14, static_cast<byte> (selected_arp[1]));
-  EEPROM.write(i * N_presets_parameters + 15, static_cast<byte> (selected_arp[2]));
-  EEPROM.write(i * N_presets_parameters + 16, static_cast<byte> (X_CC.get_control()));
-  EEPROM.write(i * N_presets_parameters + 17, static_cast<byte> (Y_CC.get_control()));
-  EEPROM.write(i * N_presets_parameters + 18, static_cast<byte> (breath_CC.get_control()));
-  EEPROM.write(i * N_presets_parameters + 19, static_cast<byte> (pitchbend_amp_CC.get_control()));
-  EEPROM.write(i * N_presets_parameters + 20, static_cast<byte> (X_CC.get_biais()));
-  EEPROM.write(i * N_presets_parameters + 21, static_cast<byte> (Y_CC.get_biais()));
-  EEPROM.write(i * N_presets_parameters + 22, static_cast<byte> (pitchbend_amp_CC.get_value()));
-  EEPROM.write(i * N_presets_parameters + 23, static_cast<byte> (midi_channel_chords));
+  EEPROM.write(i * N_presets_parameters + 6, static_cast<byte> (pitchbend_enable + (dynamic_velocity << 1) + (delta_mode << 2) + (HQ_breath << 3) + (LED_mode<<4)));
+  EEPROM.write(i * N_presets_parameters + 7, static_cast<byte> (modifiers_notes[0].get_action()));
+  EEPROM.write(i * N_presets_parameters + 8, static_cast<byte> (modifiers_notes[0].get_value()));
+  EEPROM.write(i * N_presets_parameters + 9, static_cast<byte> (modifiers_notes[1].get_action()));
+  EEPROM.write(i * N_presets_parameters + 10, static_cast<byte> (modifiers_notes[1].get_value()));
+  EEPROM.write(i * N_presets_parameters + 11, static_cast<byte> (modifiers_notes[2].get_action()));
+  EEPROM.write(i * N_presets_parameters + 12, static_cast<byte> (modifiers_notes[2].get_value()));
+  EEPROM.write(i * N_presets_parameters + 13, static_cast<byte> (modifiers_notes[3].get_action()));
+  EEPROM.write(i * N_presets_parameters + 14, static_cast<byte> (modifiers_notes[3].get_value()));
+  EEPROM.write(i * N_presets_parameters + 15, static_cast<byte> (modifiers_notes[4].get_action()));
+  EEPROM.write(i * N_presets_parameters + 16, static_cast<byte> (modifiers_notes[4].get_value()));
+  EEPROM.write(i * N_presets_parameters + 17, static_cast<byte> (modifiers_notes[5].get_action()));
+  EEPROM.write(i * N_presets_parameters + 18, static_cast<byte> (modifiers_notes[5].get_value()));
+  EEPROM.write(i * N_presets_parameters + 19, static_cast<byte> (X_CC.get_control()));
+  EEPROM.write(i * N_presets_parameters + 20, static_cast<byte> (Y_CC.get_control()));
+  EEPROM.write(i * N_presets_parameters + 21, static_cast<byte> (breath_CC.get_control()));
+  EEPROM.write(i * N_presets_parameters + 22, static_cast<byte> (pitchbend_amp_CC.get_control()));
+  EEPROM.write(i * N_presets_parameters + 23, static_cast<byte> (X_CC.get_biais()));
 
 }
 
@@ -129,8 +129,11 @@ void preset_recall(byte i)
   midi_octave = static_cast<int8_t>(data);
   modifier_permanent_transpose = midi_octave * 12;
   modifier_temporary_transpose = 0;
-  modifiers_notes.set_permanent_transpose(modifier_permanent_transpose + midi_transpose);
-  modifiers_notes.set_temporary_transpose(modifier_temporary_transpose);
+  for (byte j = 0; j < 6; j++)
+  {
+    modifiers_notes[j].set_permanent_transpose(0);
+    modifiers_notes[j].set_temporary_transpose(0);
+  }
   data = EEPROM.read( i * N_presets_parameters + 3);
   global_mode = static_cast<byte>(data);
   data = EEPROM.read( i * N_presets_parameters + 4);
@@ -143,7 +146,6 @@ void preset_recall(byte i)
   delta_mode = bool(data & 0b100);
   HQ_breath = bool (data & 0b1000);
   LED_mode = bool (data & 0b10000);
-  replacing_chord = bool (data & 0b100000);
 
   if (!pitchbend_enable)
   {
@@ -159,47 +161,54 @@ void preset_recall(byte i)
 
 
   data =  EEPROM.read( i * N_presets_parameters + 7);
-  modifiers_notes.set_modifier(0, static_cast<int8_t>(data));
+  modifiers_notes[0].set_action(static_cast<byte>(data));
   data = EEPROM.read( i * N_presets_parameters + 8);
-  modifiers_notes.set_modifier(1, static_cast<int8_t>(data));
+  if (modifiers_notes[0].get_action() == MODIFIER_CHORD) modifiers_notes[0].load_chord(static_cast<byte>(data));
+  else if (modifiers_notes[0].get_action() == MODIFIER_ARP) modifiers_notes[0].load_arp(static_cast<byte>(data));
+  else modifiers_notes[0].set_value(static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 9);
-  modifiers_notes.set_modifier(2, static_cast<int8_t>(data));
+  modifiers_notes[1].set_action(static_cast<byte>(data));
   data = EEPROM.read( i * N_presets_parameters + 10);
-  selected_chord[0] = static_cast<uint8_t>(data);
+  if (modifiers_notes[1].get_action() == MODIFIER_CHORD) modifiers_notes[1].load_chord(static_cast<byte>(data));
+  else if (modifiers_notes[1].get_action() == MODIFIER_ARP) modifiers_notes[1].load_arp(static_cast<byte>(data));
+  else modifiers_notes[1].set_value(static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 11);
-  selected_chord[1] = static_cast<uint8_t>(data);
+  modifiers_notes[2].set_action(static_cast<byte>(data));
   data = EEPROM.read( i * N_presets_parameters + 12);
-  selected_chord[2] = static_cast<uint8_t>(data);
+  if (modifiers_notes[2].get_action() == MODIFIER_CHORD) modifiers_notes[2].load_chord(static_cast<byte>(data));
+  else if (modifiers_notes[2].get_action() == MODIFIER_ARP) modifiers_notes[2].load_arp(static_cast<byte>(data));
+  else modifiers_notes[2].set_value(static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 13);
-  selected_arp[0] = static_cast<uint8_t>(data);
+  modifiers_notes[3].set_action(static_cast<byte>(data));
   data = EEPROM.read( i * N_presets_parameters + 14);
-  selected_arp[1] = static_cast<uint8_t>(data);
+  if (modifiers_notes[3].get_action() == MODIFIER_CHORD) modifiers_notes[3].load_chord(static_cast<byte>(data));
+  else if (modifiers_notes[3].get_action() == MODIFIER_ARP) modifiers_notes[3].load_arp(static_cast<byte>(data));
+  else modifiers_notes[3].set_value(static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 15);
-  selected_arp[2] = static_cast<uint8_t>(data);
-
+  modifiers_notes[4].set_action(static_cast<byte>(data));
   data = EEPROM.read( i * N_presets_parameters + 16);
-  X_CC.set_control(static_cast<byte>(data));
+  if (modifiers_notes[4].get_action() == MODIFIER_CHORD) modifiers_notes[4].load_chord(static_cast<byte>(data));
+  else if (modifiers_notes[4].get_action() == MODIFIER_ARP) modifiers_notes[4].load_arp(static_cast<byte>(data));
+  else modifiers_notes[4].set_value(static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 17);
-  Y_CC.set_control(static_cast<byte>(data));
+  modifiers_notes[5].set_action(static_cast<byte>(data));
   data = EEPROM.read( i * N_presets_parameters + 18);
-  breath_CC.set_control(static_cast<byte>(data));
+  if (modifiers_notes[5].get_action() == MODIFIER_CHORD) modifiers_notes[5].load_chord(static_cast<byte>(data));
+  else if (modifiers_notes[5].get_action() == MODIFIER_ARP) modifiers_notes[5].load_arp(static_cast<byte>(data));
+  else modifiers_notes[5].set_value(static_cast<int8_t>(data));
   data = EEPROM.read( i * N_presets_parameters + 19);
-  pitchbend_amp_CC.set_control(static_cast<byte>(data));
+  X_CC.set_control(static_cast<byte>(data));
   data = EEPROM.read( i * N_presets_parameters + 20);
+  Y_CC.set_control(static_cast<byte>(data));
+  data = EEPROM.read( i * N_presets_parameters + 21);
+  breath_CC.set_control(static_cast<byte>(data));
+  data = EEPROM.read( i * N_presets_parameters + 22);
+  pitchbend_amp_CC.set_control(static_cast<byte>(data));
+  data = EEPROM.read( i * N_presets_parameters + 23);
   X_CC.set_biais(static_cast<byte>(data));
   X_CC.update();
-  data = EEPROM.read( i * N_presets_parameters + 21);
-  Y_CC.set_biais(static_cast<byte>(data));
-  Y_CC.update();
-  data = EEPROM.read( i * N_presets_parameters + 22);
-  pitchbend_amp_CC.set_value(static_cast<byte>(data));
-  pitchbend_amp_CC.update();
-  data = EEPROM.read( i * N_presets_parameters + 23);
-  midi_channel_chords=static_cast<byte>(data);
 
 
-  for (int j = 0; j < 3; j++) modifiers_notes.set_arp(j, arp_N[selected_arp[j]], arp_times[selected_arp[j]], arp_notes[selected_arp[j]], arp_name[selected_arp[j]], arp_long_names[selected_arp[j]]);
-  for (int j = 0; j < 3; j++) modifiers_notes.set_chord(j, chord_N[selected_chord[j]],  chord_notes[selected_chord[j]], chord_name[selected_chord[j]], chord_long_names[selected_chord[j]]);
   //breath.set_scaling_factor(((breath_sensitivity * 0.1) + 1) * 127 / 2000.);
 
 

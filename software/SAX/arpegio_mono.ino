@@ -98,13 +98,7 @@ bool arpegio_mono::change(byte current_note) //Now 2micros!
       // Calculation the time for next note
       //next_event_time += duration * next_duration ;
 
-      if (global_mode == MODE_ARPEGIO) next_index += 1;
-      else if (global_mode == MODE_ARPEGIO_RAND)
-      {
-        unsigned int next_index_tamp = next_index;
-        while (next_index_tamp == next_index || notes_arp[next_index_tamp] == notes_arp[next_index])    next_index_tamp = random(0, N_note_arp);
-        next_index = next_index_tamp;
-      }
+      next_index += 1;
 
 
       if (next_index == N_note_arp) next_index = 0; //rollback

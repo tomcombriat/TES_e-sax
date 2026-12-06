@@ -156,8 +156,8 @@ void menu()
       case 12:
         ssd.draw_title_value("Global Mode", global_modes[global_mode]);
         global_mode += up;
-        if (global_mode == 5) global_mode = 0;
-        if (global_mode > 5) global_mode = 4;
+        if (global_mode == 2) global_mode = 0;
+        if (global_mode > 2) global_mode = 1;
         break;
 
       case 13:
@@ -257,108 +257,44 @@ void menu()
 
 
       case 20:
-        switch (global_mode)
-        {
-          case MODE_ARPEGIO:
-            ssd.draw_title_value("ARP 0", modifiers_notes.get_arp(0)->get_long_name(), modifiers_notes.get_arp(0)->get_N_notes(), modifiers_notes.get_arp(0)->get_notes(), modifiers_notes.get_arp(0)->get_duration_scaling());
-            selected_arp[0] += up;
-            if (selected_arp[0] == N_ARP) selected_arp[0] = 0;
-            if (selected_arp[0]  > N_ARP) selected_arp[0] = N_ARP - 1;
-            modifiers_notes.set_arp(0, arp_N[selected_arp[0]], arp_times[selected_arp[0]], arp_notes[selected_arp[0]], arp_name[selected_arp[0]], arp_long_names[selected_arp[0]]);
-            break;
-          case MODE_ARPEGIO_RAND:
-            ssd.draw_title_value("ARP 0", modifiers_notes.get_arp(0)->get_long_name(), modifiers_notes.get_arp(0)->get_N_notes(), modifiers_notes.get_arp(0)->get_notes(), modifiers_notes.get_arp(0)->get_duration_scaling());
-            selected_arp[0] += up;
-            if (selected_arp[0] == N_ARP) selected_arp[0] = 0;
-            if (selected_arp[0] > N_ARP) selected_arp[0] = N_ARP - 1;
-            modifiers_notes.set_arp(0, arp_N[selected_arp[0]], arp_times[selected_arp[0]], arp_notes[selected_arp[0]], arp_name[selected_arp[0]], arp_long_names[selected_arp[0]]);
-            break;
-          case MODE_EWI:
-            ssd.draw_title_value("Mod UP", modifiers_notes.get_modifier(0));
-            modifiers_notes.set_modifier(0, modifiers_notes.get_modifier(0) + up);
-            break;
-          case MODE_CHORD:
-            //ssd.draw_title_value("CHORD 0", chords[0].get_name());
-            ssd.draw_title_value("CHORD 0", modifiers_notes.get_chord(0)->get_long_name(), modifiers_notes.get_chord(0)->get_N_notes(), modifiers_notes.get_chord(0)->get_notes());
-            selected_chord[0] += up;
-            if (selected_chord[0] == N_CHORD) selected_chord[0] = 0;
-            if (selected_chord[0] > N_CHORD) selected_chord[0] = N_CHORD - 1;
-            modifiers_notes.set_chord(0, chord_N[selected_chord[0]],  chord_notes[selected_chord[0]], chord_name[selected_chord[0]], chord_long_names[selected_chord[0]]);
-            break;
-        }
+        ssd.draw_title_value("Modifier", current_modifier + 1);
+        current_modifier += up;
+        if (current_modifier > 5) current_modifier = 0;
         break;
 
       case 21:
-        switch (global_mode)
+        ssd.draw_title_value("Type", modifiers_notes[current_modifier].get_action_name());
+        if (up != 0)
         {
-          case MODE_ARPEGIO:
-            ssd.draw_title_value("ARP 1", modifiers_notes.get_arp(1)->get_long_name(), modifiers_notes.get_arp(1)->get_N_notes(), modifiers_notes.get_arp(1)->get_notes(), modifiers_notes.get_arp(1)->get_duration_scaling());
-            selected_arp[1] += up;
-            if (selected_arp[1] == N_ARP) selected_arp[1] = 0;
-            if (selected_arp[1] > N_ARP) selected_arp[1] = N_ARP - 1;
-            modifiers_notes.set_arp(1, arp_N[selected_arp[1]], arp_times[selected_arp[1]], arp_notes[selected_arp[1]], arp_name[selected_arp[1]], arp_long_names[selected_arp[1]]);
-            break;
-          case MODE_ARPEGIO_RAND:
-            ssd.draw_title_value("ARP 1", modifiers_notes.get_arp(1)->get_long_name(), modifiers_notes.get_arp(1)->get_N_notes(), modifiers_notes.get_arp(1)->get_notes(), modifiers_notes.get_arp(1)->get_duration_scaling());
-            selected_arp[1] += up;
-            if (selected_arp[1] == N_ARP) selected_arp[1] = 0;
-            if (selected_arp[1] > N_ARP) selected_arp[1] = N_ARP - 1;
-            modifiers_notes.set_arp(1, arp_N[selected_arp[1]], arp_times[selected_arp[1]], arp_notes[selected_arp[1]], arp_name[selected_arp[1]], arp_long_names[selected_arp[1]]);
-            break;
-          case MODE_EWI:
-            ssd.draw_title_value("Mod MID", modifiers_notes.get_modifier(1));
-            modifiers_notes.set_modifier(1, modifiers_notes.get_modifier(1) + up);
-            break;
-          case MODE_CHORD:
-            ssd.draw_title_value("CHORD 1", modifiers_notes.get_chord(1)->get_long_name(), modifiers_notes.get_chord(1)->get_N_notes(), modifiers_notes.get_chord(1)->get_notes());
-            selected_chord[1] += up;
-            if (selected_chord[1] == N_CHORD) selected_chord[1] = 0;
-            if (selected_chord[1] > N_CHORD) selected_chord[1] = N_CHORD - 1;
-            modifiers_notes.set_chord(1, chord_N[selected_chord[1]],  chord_notes[selected_chord[1]], chord_name[selected_chord[1]], chord_long_names[selected_chord[1]]);
-            break;
+          byte action = modifiers_notes[current_modifier].get_action();
+          action += up;
+          if (action > MODIFIER_PERMANENT_TRANSPOSE) action = MODIFIER_DISABLED;
+          modifiers_notes[current_modifier].set_action(action);
         }
         break;
 
       case 22:
-        switch (global_mode)
+        if (modifiers_notes[current_modifier].get_action() == MODIFIER_CHORD)
         {
-          case MODE_ARPEGIO:
-            ssd.draw_title_value("ARP 2", modifiers_notes.get_arp(2)->get_long_name(), modifiers_notes.get_arp(2)->get_N_notes(), modifiers_notes.get_arp(2)->get_notes(), modifiers_notes.get_arp(2)->get_duration_scaling());
-            selected_arp[2] += up;
-            if (selected_arp[2] == N_ARP) selected_arp[2] = 0;
-            if (selected_arp[2] > N_ARP) selected_arp[2] = N_ARP - 1;
-            modifiers_notes.set_arp(2, arp_N[selected_arp[2]], arp_times[selected_arp[2]], arp_notes[selected_arp[2]], arp_name[selected_arp[2]], arp_long_names[selected_arp[2]]);
-            break;
-          case MODE_ARPEGIO_RAND:
-            ssd.draw_title_value("ARP 2", modifiers_notes.get_arp(2)->get_long_name(), modifiers_notes.get_arp(2)->get_N_notes(), modifiers_notes.get_arp(2)->get_notes(), modifiers_notes.get_arp(2)->get_duration_scaling());
-            selected_arp[2] += up;
-            if (selected_arp[2] == N_ARP) selected_arp[2] = 0;
-            if (selected_arp[2] > N_ARP) selected_arp[2] = N_ARP - 1;
-            modifiers_notes.set_arp(2, arp_N[selected_arp[2]], arp_times[selected_arp[2]], arp_notes[selected_arp[2]], arp_name[selected_arp[2]], arp_long_names[selected_arp[2]]);
-            break;
-          case MODE_EWI:
-            ssd.draw_title_value("Mod DWN", modifiers_notes.get_modifier(2));
-            modifiers_notes.set_modifier(2, modifiers_notes.get_modifier(2) + up);
-            break;
-          case MODE_CHORD:
-            ssd.draw_title_value("CHORD 2", modifiers_notes.get_chord(2)->get_long_name(), modifiers_notes.get_chord(2)->get_N_notes(), modifiers_notes.get_chord(2)->get_notes());
-            selected_chord[2] += up;
-            if (selected_chord[2] == N_CHORD) selected_chord[2] = 0;
-            if (selected_chord[2] > N_CHORD) selected_chord[2] = N_CHORD - 1;
-            modifiers_notes.set_chord(2, chord_N[selected_chord[2]],  chord_notes[selected_chord[2]], chord_name[selected_chord[2]], chord_long_names[selected_chord[2]]);
-            break;
+          ssd.draw_title_value("Value", modifiers_notes[current_modifier].get_display_name());
+          int value = modifiers_notes[current_modifier].get_value() + up;
+          if (value < 0) value = N_CHORD - 1;
+          if (value >= N_CHORD) value = 0;
+          modifiers_notes[current_modifier].load_chord(value);
         }
-        break;
-      case 23:
-        ssd.draw_title_value("Replac. ch.",  replacing_chord);
-        replacing_chord += up;
-        break;
-
-      case 24:
-        ssd.draw_title_value("MIDI ch. chrd", midi_channel_chords);
-        midi_channel_chords += up;
-        if (midi_channel_chords > 16) midi_channel_chords = 0;
-        if (midi_channel_chords == 0) midi_channel_chords = 16;
+        else if (modifiers_notes[current_modifier].get_action() == MODIFIER_ARP)
+        {
+          ssd.draw_title_value("Value", modifiers_notes[current_modifier].get_display_name());
+          int value = modifiers_notes[current_modifier].get_value() + up;
+          if (value < 0) value = N_ARP - 1;
+          if (value >= N_ARP) value = 0;
+          modifiers_notes[current_modifier].load_arp(value);
+        }
+        else
+        {
+          ssd.draw_title_value("Value", modifiers_notes[current_modifier].get_value());
+          modifiers_notes[current_modifier].set_value(modifiers_notes[current_modifier].get_value() + up);
+        }
         break;
     }
 
@@ -376,8 +312,7 @@ void menu()
 
 
     if (global_mode == MODE_NORMAL) N_entry = 18;
-    else if (global_mode != MODE_CHORD) N_entry = 23;
-    else N_entry = 25;
+    else N_entry = 23;
 
     if (current_entry < 0) current_entry = N_entry - 1;
     if (current_entry >= N_entry) current_entry = 0;
