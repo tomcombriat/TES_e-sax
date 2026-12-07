@@ -121,9 +121,13 @@ bool modifier_note::apply(byte * note, byte * previous_note)
 {
   if (note[0] == 0) return false;
 
-  for (byte i = 0; i < POLYPHONY; i++)
+  if (action == MODIFIER_PERMANENT_TRANSPOSE || action == MODIFIER_TEMPORARY_TRANSPOSE) /// TEMP ONLY
   {
-    if (note[i] != 0) note[i] += permanent_transpose + temporary_transpose;
+    for (byte i = 0; i < POLYPHONY; i++)
+    {
+      if (note[i] != 0) note[i] += permanent_transpose + temporary_transpose;
+    }
+    return false;
   }
 
   if (action == MODIFIER_ARP && arp.is_started())

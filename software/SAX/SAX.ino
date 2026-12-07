@@ -394,6 +394,7 @@ void loop() {
 
   if (breath.value() > 0 && !played && manager.get_note()[0] != 0)  // breath is loud enough to play note
   {
+    Serial.println("Breath on on valid note");
     byte vel = 127;
     if (dynamic_velocity) vel = breath.MSB();
 
@@ -488,8 +489,9 @@ void loop() {
     modifier_permanent_transpose = 0;
     modifier_temporary_transpose = 0;
     for (byte i = 0; i < 6; i++)
-    {
+    { ///// TODO, CHANGE THIS TO AFFECT MIDI TRANSPOSE/OCTAVE
       modifier_permanent_transpose += modifiers_notes[i].get_permanent_transpose();
+      
       modifier_temporary_transpose += modifiers_notes[i].get_temporary_transpose();
       if (modifiers_notes[i].get_action() == MODIFIER_PERMANENT_TRANSPOSE && modifiers[i]->has_been_released())
       {
