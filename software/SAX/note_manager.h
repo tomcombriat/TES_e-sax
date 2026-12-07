@@ -3,6 +3,7 @@
 
 #include "read_shift_reg.h"
 #include <TES_Button.h>
+#include "config.h"
 
 
 #define POLYPHONY 12

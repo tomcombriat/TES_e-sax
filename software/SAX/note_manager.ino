@@ -24,12 +24,16 @@ note_manager::note_manager() {
 bool note_manager::update() {
   unsigned int current_touch = read_shift_regs();
 
+
+/*
   octave.manual_input(bool(current_touch & 0b000000000000000000000001));
   modifier_up.manual_input(bool(current_touch & 0b000000000000000100000000));
   modifier_mid.manual_input(bool(current_touch & 0b000000000000001000000000));
   modifier_down.manual_input(bool(current_touch & 0b000000000000010000000000));
   modifier_sub_up.manual_input(bool(current_touch & 0b000000000000100000000000));
   modifier_sub_down.manual_input(bool(current_touch & 0b000000000001000000000000));
+
+*/
 
   down_menu.manual_input(0);
   right_menu.manual_input(0);
@@ -45,39 +49,50 @@ bool note_manager::update() {
 
 #include NOTE_MAPPING
 
-  bool modified = false;
+
 
   if (global_mode != MODE_NORMAL)
   {
-    if (modifier_order == 0)
+    if (modifier_order == 0) //// TODO: TEMPORARY ALWAYS FIRST, THERE BIFURC
     {
       for (byte i = 0; i < 6; i++)
       {
-        if (modifiers_notes[i].get_action() != MODIFIER_CHORD) modified = modifiers_notes[i].apply(note, previous_note) || modified;
+        if (modifiers_notes[i].get_action() != MODIFIER_CHORD)  modifiers_notes[i].apply(note, previous_note) ;
       }
       for (byte i = 0; i < 6; i++)
       {
-        if (modifiers_notes[i].get_action() == MODIFIER_CHORD) modified = modifiers_notes[i].apply(note, previous_note) || modified;
+        if (modifiers_notes[i].get_action() == MODIFIER_CHORD) modifiers_notes[i].apply(note, previous_note);
       }
     }
     else
     {
       for (byte i = 0; i < 6; i++)
       {
-        if (modifiers_notes[i].get_action() != MODIFIER_ARP) modified = modifiers_notes[i].apply(note, previous_note) || modified;
+        if (modifiers_notes[i].get_action() != MODIFIER_ARP) modifiers_notes[i].apply(note, previous_note) ;
       }
       for (byte i = 0; i < 6; i++)
       {
-        if (modifiers_notes[i].get_action() == MODIFIER_ARP) modified = modifiers_notes[i].apply(note, previous_note) || modified;
+        if (modifiers_notes[i].get_action() == MODIFIER_ARP) modifiers_notes[i].apply(note, previous_note);
       }
     }
   }
 
   for (byte i = 0; i < POLYPHONY; i++) 
   {
-    if (previous_note[i] != note[i]) return true;
+    Serial.print(i);
+    Serial.print(" ");
+    Serial.print(previous_note[i]);
+    Serial.print(" ");
+    Serial.println(note[i]);
+    if (previous_note[i] != note[i]) 
+    {
+
+    Serial.println("RET");
+      return true;
+    }
+    //delay(100);
   }
-  return modified;
+  return false;
 }
 
 
