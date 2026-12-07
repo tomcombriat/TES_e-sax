@@ -3,6 +3,7 @@
 
 #define SN 2
 //#define FIRST_FLASH // to initialize the eeprom
+//#define NOTE_CONFIG DEC
 
 #if (SN == 2)
 #define BOARD_VERSION 42
