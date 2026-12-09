@@ -79,18 +79,11 @@ bool note_manager::update() {
 
   for (byte i = 0; i < POLYPHONY; i++) 
   {
-    Serial.print(i);
-    Serial.print(" ");
-    Serial.print(previous_note[i]);
-    Serial.print(" ");
-    Serial.println(note[i]);
+   
     if (previous_note[i] != note[i]) 
     {
-
-    Serial.println("RET");
       return true;
     }
-    //delay(100);
   }
   return false;
 }
