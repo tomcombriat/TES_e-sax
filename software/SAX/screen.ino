@@ -12,13 +12,11 @@
 
 
 
-screen::screen() {};
+screen::screen(){};
 
-void screen::draw_title_value(String _title, int _value)
-{
+void screen::draw_title_value(String _title, int _value) {
   int keyprint = _title.length() + 2 * _value;
-  if (keyprint != previous_keyprint || _title != previous_title)
-  {
+  if (keyprint != previous_keyprint || _title != previous_title) {
     previous_keyprint = keyprint;
     previous_title = _title;
     changed = true;
@@ -31,18 +29,16 @@ void screen::draw_title_value(String _title, int _value)
     display.setTextSize(4);
     display.setTextColor(1);
     if (_value < 10 && _value >= 0) display.setCursor(52, 34);
-    else if (_value < 0 && _value > -10) display.setCursor(40 , 34);
-    else if (_value > 9)  display.setCursor(40 , 34);
-    else display.setCursor(28 , 34);
+    else if (_value < 0 && _value > -10) display.setCursor(40, 34);
+    else if (_value > 9) display.setCursor(40, 34);
+    else display.setCursor(28, 34);
     display.print(_value);
   }
 }
 
-void screen::draw_title_value(String _title)
-{
-  int keyprint = _title.length() *2;
-  if (keyprint != previous_keyprint || _title != previous_title)
-  {
+void screen::draw_title_value(String _title) {
+  int keyprint = _title.length() * 2;
+  if (keyprint != previous_keyprint || _title != previous_title) {
     previous_keyprint = keyprint;
     previous_title = _title;
     changed = true;
@@ -57,12 +53,10 @@ void screen::draw_title_value(String _title)
 }
 
 
-void screen::draw_title_value(String _title, String _value, int sub_value)
-{
+void screen::draw_title_value(String _title, String _value, int sub_value) {
   int keyprint = _title.length() + 2 * _value.length() + 3 * sub_value;
 
-  if (keyprint != previous_keyprint || _value != previous_value || _title != previous_title)
-  {
+  if (keyprint != previous_keyprint || _value != previous_value || _title != previous_title) {
     previous_title = _title;
     previous_keyprint = keyprint;
     previous_value = _value;
@@ -77,8 +71,7 @@ void screen::draw_title_value(String _title, String _value, int sub_value)
     display.setTextColor(1);
     display.setCursor((128 - (_value.length()) * 24) / 2, 34);
     display.print(_value);
-    if (sub_value != 0)
-    {
+    if (sub_value != 0) {
       display.setCursor(80, 40);
       display.setTextSize(2);
       display.print(sub_value);
@@ -86,13 +79,11 @@ void screen::draw_title_value(String _title, String _value, int sub_value)
   }
 }
 
-void screen::draw_title_value(String _title, char _value, int sub_value)
-{
-  draw_title_value(_title, (String) _value, sub_value);
+void screen::draw_title_value(String _title, char _value, int sub_value) {
+  draw_title_value(_title, (String)_value, sub_value);
 }
 
-void screen::draw_low_batt()
-{
+void screen::draw_low_batt() {
   display.clearDisplay();
   display.setTextSize(2);
   changed = true;
@@ -102,13 +93,11 @@ void screen::draw_low_batt()
 }
 
 
-void screen::draw_title_value(String _title, String * value, int N, int * _values , int sub_value)
-{
+void screen::draw_title_value(String _title, String* value, int N, int* _values, int sub_value) {
   String _value = *value;
   int keyprint = _title.length() + 3 * sub_value + _values[N - 1] - N;
 
-  if (keyprint != previous_keyprint || _value != previous_value || _title != previous_title)
-  {
+  if (keyprint != previous_keyprint || _value != previous_value || _title != previous_title) {
     previous_keyprint = keyprint;
     previous_value = _value;
     previous_title = _title;
@@ -123,15 +112,13 @@ void screen::draw_title_value(String _title, String * value, int N, int * _value
     display.setTextColor(1);
     display.setCursor((128 - (_value.length()) * 12) / 2, 28);
     display.print(_value);
-    if (sub_value != 0)
-    {
+    if (sub_value != 0) {
       display.setCursor(110, 30);
       display.setTextSize(2);
       display.print(sub_value);
     }
     String enum_notes = String(_values[0]);
-    for (int i = 1; i < N; i++)
-    {
+    for (int i = 1; i < N; i++) {
       enum_notes += String(' ');
       enum_notes += String(_values[i]);
     }
@@ -141,13 +128,11 @@ void screen::draw_title_value(String _title, String * value, int N, int * _value
   }
 }
 
-void screen::draw_title_value(String _title, char  value, int N, int * _values , int sub_value)
-{
+void screen::draw_title_value(String _title, char value, int N, int* _values, int sub_value) {
   String _value = String(value);
   int keyprint = _title.length() + 3 * sub_value + _values[N - 1] - N;
 
-  if (keyprint != previous_keyprint || _value != previous_value || _title != previous_title)
-  {
+  if (keyprint != previous_keyprint || _value != previous_value || _title != previous_title) {
     previous_keyprint = keyprint;
     previous_value = _value;
     previous_title = _title;
@@ -162,15 +147,13 @@ void screen::draw_title_value(String _title, char  value, int N, int * _values ,
     display.setTextColor(1);
     display.setCursor((128 - (_value.length()) * 18) / 2, 24);
     display.print(_value);
-    if (sub_value != 0)
-    {
+    if (sub_value != 0) {
       display.setCursor(75, 30);
       display.setTextSize(2);
       display.print(sub_value);
     }
     String enum_notes = String(_values[0]);
-    for (int i = 1; i < N; i++)
-    {
+    for (int i = 1; i < N; i++) {
       enum_notes += String(' ');
       enum_notes += String(_values[i]);
     }
@@ -184,12 +167,10 @@ void screen::draw_title_value(String _title, char  value, int N, int * _values ,
 
 
 
-void screen::draw_single_value(String _value)
-{
+void screen::draw_single_value(String _value) {
   int keyprint = _value.length();
 
-  if (keyprint != previous_keyprint || _value != previous_value)
-  {
+  if (keyprint != previous_keyprint || _value != previous_value) {
     previous_keyprint = keyprint;
     previous_value = _value;
     changed = true;
@@ -201,58 +182,47 @@ void screen::draw_single_value(String _value)
   }
 }
 
-void screen::draw_standby_screen(int8_t & _octave, int8_t& _transpose, byte _global_mode, bool _delta_mode, byte _joystick, byte _joystick_bis, unsigned int  _tempo)
-{
+void screen::draw_standby_screen(int8_t& _octave, int8_t& _transpose, byte _global_mode, bool _delta_mode, byte _joystick, byte _joystick_bis, unsigned int _tempo) {
   //Serial.print(_octave);
   //Serial.print(" ");
   //Serial.println(octave);
-  if (_octave != octave)
-  {
+  if (_octave != octave) {
     changed = true;
     octave = _octave;
   }
-  if (_transpose != transpose)
-  {
+  if (_transpose != transpose) {
     changed = true;
     transpose = _transpose;
   }
-  if (_global_mode != global_mode)
-  {
+  if (_global_mode != global_mode) {
     changed = true;
     global_mode = _global_mode;
   }
-  if (_delta_mode != delta_mode)
-  {
+  if (_delta_mode != delta_mode) {
     changed = true;
     delta_mode = _delta_mode;
   }
-  if (_joystick != joystick)
-  {
+  if (_joystick != joystick) {
     changed = true;
     joystick = _joystick;
   }
-  if (_joystick_bis != joystick_bis)
-  {
+  if (_joystick_bis != joystick_bis) {
     changed = true;
     joystick_bis = _joystick_bis;
   }
-  if (_tempo != tempo)
-  {
+  if (_tempo != tempo) {
     changed = true;
     tempo = _tempo;
   }
-    if (batt.get_value() != batterie)
-  {
+  if (batt.get_value() != batterie) {
     changed = true;
     batterie = batt.get_value();
   }
-  if (current_preset_loaded != loaded_preset)
-  {
+  if (current_preset_loaded != loaded_preset) {
     loaded_preset = current_preset_loaded;
     changed = true;
   }
-  if (changed)
-  {
+  if (changed) {
     previous_keyprint = 666;
 
     display.clearDisplay();
@@ -263,8 +233,7 @@ void screen::draw_standby_screen(int8_t & _octave, int8_t& _transpose, byte _glo
     display.fillRect(0, 53, joystick, 5, 1);
     display.fillRect(0, 58, joystick_bis, 5, 1);
 
-    if (delta_mode)
-    {
+    if (delta_mode) {
       display.setCursor(0, 0);
       display.setTextSize(6);
       display.print("D");
@@ -278,60 +247,53 @@ void screen::draw_standby_screen(int8_t & _octave, int8_t& _transpose, byte _glo
     display.setTextSize(3);
     display.setCursor(40, 25);
     display.print(global_modes[global_mode]);
-    if (global_mode == MODE_EWI)
-    {
+    if (global_mode == MODE_EWI) {
       display.setTextSize(1);
       display.setCursor(28, 0);
-      display.print(modifier_orders[modifier_order]);
+      // display.print(modifier_orders[modifier_order]);
 
-      display.setCursor(34, 16);
-      display.print("1");
-      if (modifiers_notes[0].get_display_name() != 0) display.print(modifiers_notes[0].get_display_name());
-      else display.print(modifiers_notes[0].get_value());
-      display.setCursor(34, 24);
-      display.print("2");
-      if (modifiers_notes[1].get_display_name() != 0) display.print(modifiers_notes[1].get_display_name());
-      else display.print(modifiers_notes[1].get_value());
-      display.setCursor(34, 32);
-      display.print("3");
-      if (modifiers_notes[2].get_display_name() != 0) display.print(modifiers_notes[2].get_display_name());
-      else display.print(modifiers_notes[2].get_value());
-      display.setCursor(34, 40);
-      display.print("4");
-      if (modifiers_notes[3].get_display_name() != 0) display.print(modifiers_notes[3].get_display_name());
-      else display.print(modifiers_notes[3].get_value());
-      display.setCursor(52, 16);
-      display.print("5");
-      if (modifiers_notes[4].get_display_name() != 0) display.print(modifiers_notes[4].get_display_name());
-      else display.print(modifiers_notes[4].get_value());
-      display.setCursor(52, 24);
-      display.print("6");
-      if (modifiers_notes[5].get_display_name() != 0) display.print(modifiers_notes[5].get_display_name());
-      else display.print(modifiers_notes[5].get_value());
-      display.setCursor(52, 32);
-      display.print("su");
-      display.setCursor(52, 40);
-      display.print("sd");
-      display.setCursor(70, 16);
-      display.print("o");
+
+      display.setCursor(40, 0);
+      display.print(modifiers_notes[0].get_short_action_name());
+      display.print(":");
+      display.print(modifiers_notes[0].get_display_name());
+    display.setCursor(40, 10);
+      display.print(modifiers_notes[1].get_short_action_name());
+      display.print(":");
+      display.print(modifiers_notes[1].get_display_name());
+      display.setCursor(64, 12);
+      display.print(modifiers_notes[2].get_short_action_name());
+      display.print(":");
+      display.print(modifiers_notes[2].get_display_name());
+      display.setCursor(64, 22);
+      display.print(modifiers_notes[3].get_short_action_name());
+      display.print(":");
+      display.print(modifiers_notes[3].get_display_name());
+      display.setCursor(64, 32);
+      display.print(modifiers_notes[4].get_short_action_name());
+      display.print(":");
+      display.print(modifiers_notes[4].get_display_name());
+      display.setCursor(64, 42);
+      display.print(modifiers_notes[5].get_short_action_name());
+      display.print(":");
+      display.print(modifiers_notes[5].get_display_name());
     }
 
     // Battery
-    display.drawFastHLine(78,0, 18,1);
-    display.drawFastHLine(78,8, 19,1);
-    display.drawFastVLine(78,0,8,1);
-    display.drawFastVLine(96,0,8,1);
-    display.fillRect(80,2,batterie>>4,5,1);
+    display.drawFastHLine(78, 0, 18, 1);
+    display.drawFastHLine(78, 8, 19, 1);
+    display.drawFastVLine(78, 0, 8, 1);
+    display.drawFastVLine(96, 0, 8, 1);
+    display.fillRect(80, 2, batterie >> 4, 5, 1);
 
     // Loaded preset
     display.setTextSize(1);
-      display.setCursor(27, 40);
-      display.print(loaded_preset);  // getting out of my logic… bah.
+    display.setCursor(27, 40);
+    display.print(loaded_preset);  // getting out of my logic… bah.
   }
 }
 
-void screen::draw_progress_bar(byte val)
-{
+void screen::draw_progress_bar(byte val) {
   display.clearDisplay();
   display.drawFastHLine(0, 63, 128, 1);
   display.drawFastHLine(0, 53, 128, 1);
@@ -345,28 +307,23 @@ void screen::draw_progress_bar(byte val)
 
 
 
-void screen::clear()
-{
-  if (previous_keyprint != 0)
-  {
+void screen::clear() {
+  if (previous_keyprint != 0) {
     previous_keyprint = 0;
     changed = true;
     display.clearDisplay();
   }
 }
 
-void screen::update()
-{
-  if (millis() - last_update_time > SCREEN_UPDATE_TIME && changed)
-  {
+void screen::update() {
+  if (millis() - last_update_time > SCREEN_UPDATE_TIME && changed) {
     last_update_time = millis();
     display.display();
     changed = false;
   }
 }
 
-void screen::force_update()
-{
+void screen::force_update() {
   changed = true;
   update();
 }
