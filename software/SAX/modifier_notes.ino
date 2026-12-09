@@ -84,7 +84,7 @@ void modifier_note::released()
   currently_pressed = false;
 
   if (action == MODIFIER_TEMPORARY_TRANSPOSE) temporary_transpose -= value;
-  else if (action == MODIFIER_PERMANENT_TRANSPOSE) permanent_transpose += value;
+	// else if (action == MODIFIER_PERMANENT_TRANSPOSE) permanent_transpose += value;
   else if (action == MODIFIER_ARP) arp.stop();
 }
 
@@ -121,11 +121,11 @@ bool modifier_note::apply(byte * note, byte * previous_note)
 {
   if (note[0] == 0) return false;
 
-  if (action == MODIFIER_PERMANENT_TRANSPOSE || action == MODIFIER_TEMPORARY_TRANSPOSE) /// TEMP ONLY
+  if (action == MODIFIER_TEMPORARY_TRANSPOSE)
   {
     for (byte i = 0; i < POLYPHONY; i++)
     {
-      if (note[i] != 0) note[i] += permanent_transpose + temporary_transpose;
+      if (note[i] != 0) note[i] += temporary_transpose;
     }
     return false;
   }

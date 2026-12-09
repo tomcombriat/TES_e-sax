@@ -328,12 +328,14 @@ void loop() {
   }
 
   joy_SW.update();
+  /*
   octave.update();
   modifier_up.update();
   modifier_mid.update();
   modifier_down.update();
   modifier_sub_up.update();
-  modifier_sub_down.update();
+  modifier_sub_down.update();*/
+
   breath.update();
   joy_X.update();
   joy_Y.update();
@@ -394,7 +396,6 @@ void loop() {
 
   if (breath.value() > 0 && !played && manager.get_note()[0] != 0)  // breath is loud enough to play note
   {
-    Serial.println("Breath on on valid note");
     byte vel = 127;
     if (dynamic_velocity) vel = breath.MSB();
 
@@ -406,9 +407,9 @@ void loop() {
       //else break;
     }
     played = true;
-    for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_pressed()) modifiers_notes[i].pressed();
+    /* for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_pressed()) modifiers_notes[i].pressed();
     for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_released()) modifiers_notes[i].released();
-    for (byte i = 0; i < 6; i++) modifiers_notes[i].update_pressed(modifiers[i]->is_pressed());
+    for (byte i = 0; i < 6; i++) modifiers_notes[i].update_pressed(modifiers[i]->is_pressed());*/
   }
 
 
@@ -477,26 +478,36 @@ void loop() {
 
 
 
-
+  for (byte i = 0; i < 6; i++) (modifiers[i]->update());
 
   /****************************
             MODIFIERS
   */
   if (global_mode != MODE_NORMAL) {
-    for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_pressed()) modifiers_notes[i].pressed();
-    for (byte i = 0; i < 6; i++) if (modifiers[i]->has_been_released()) modifiers_notes[i].released();
+    for (byte i = 0; i < 6; i++)
+      if (modifiers[i]->has_been_pressed()) {
+        modifiers_notes[i].pressed();
+      }
+    for (byte i = 0; i < 6; i++)
+      if (modifiers[i]->has_been_released()) {
+        modifiers_notes[i].released();
+      }
     for (byte i = 0; i < 6; i++) modifiers_notes[i].update_pressed(modifiers[i]->is_pressed());
     modifier_permanent_transpose = 0;
     modifier_temporary_transpose = 0;
-    for (byte i = 0; i < 6; i++)
-    { ///// TODO, CHANGE THIS TO AFFECT MIDI TRANSPOSE/OCTAVE
-      modifier_permanent_transpose += modifiers_notes[i].get_permanent_transpose();
-      
-      modifier_temporary_transpose += modifiers_notes[i].get_temporary_transpose();
-      if (modifiers_notes[i].get_action() == MODIFIER_PERMANENT_TRANSPOSE && modifiers[i]->has_been_released())
-      {
-        if (modifiers_notes[i].get_value() % 12 == 0) midi_octave += modifiers_notes[i].get_value() / 12;
-      }
+    for (byte i = 0; i < 6; i++) { 
+
+      if (modifiers_notes[i].get_action() == MODIFIER_PERMANENT_TRANSPOSE && modifiers_notes[i].has_been_released()) {modifier_permanent_transpose += modifiers_notes[i].get_value();}
+    }
+    int8_t oct = modifier_permanent_transpose / 12;
+    midi_octave += oct;
+    midi_transpose += modifier_permanent_transpose - 12 * oct;
+    if (midi_transpose >= 12) {
+      midi_octave += 1;
+      midi_transpose -= 12;
+    } else if (midi_transpose <= -12) {
+      midi_octave -= 1;
+      midi_transpose += 12;
     }
   }
 
