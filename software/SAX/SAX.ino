@@ -123,6 +123,7 @@ TES_Button down_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button right_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button left_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button *modifiers[N_MODIFIERS] = { &octave, &modifier_up, &modifier_mid, &modifier_down, &modifier_sub_up, &modifier_sub_down };
+String modifiers_name[N_MODIFIERS] = {"Oct", "Up", "Mid", "Down", "Sub Up", "Sub Down"};
 modifier_note modifiers_notes[N_MODIFIERS];
 TES_Button up_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button down_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);

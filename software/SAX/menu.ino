@@ -269,7 +269,7 @@ void menu()
       case 29:
       case 31:
         current_modifier = (current_entry - 21) / 2;
-        ssd.draw_title_value("Mod" + String(current_modifier), modifiers_notes[current_modifier].get_action_name());
+        ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_action_name());
         if (up != 0)
         {
           byte action = modifiers_notes[current_modifier].get_action();
@@ -288,7 +288,7 @@ void menu()
         current_modifier = (current_entry - 22) / 2;
         if (modifiers_notes[current_modifier].get_action() == MODIFIER_CHORD)
         {
-          ssd.draw_title_value("Mod" + String(current_modifier), modifiers_notes[current_modifier].get_display_name());
+          ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_display_name());
           int value = modifiers_notes[current_modifier].get_value() + up;
           if (value < 0) value = N_CHORD - 1;
           if (value >= N_CHORD) value = 0;
@@ -296,7 +296,7 @@ void menu()
         }
         else if (modifiers_notes[current_modifier].get_action() == MODIFIER_ARP)
         {
-          ssd.draw_title_value("Mod" + String(current_modifier), modifiers_notes[current_modifier].get_display_name());
+          ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_display_name());
           int value = modifiers_notes[current_modifier].get_value() + up;
           if (value < 0) value = N_ARP - 1;
           if (value >= N_ARP) value = 0;
@@ -304,7 +304,7 @@ void menu()
         }
         else
         {
-          ssd.draw_title_value("Mod" + String(current_modifier), modifiers_notes[current_modifier].get_value());
+          ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_value());
           modifiers_notes[current_modifier].set_value(modifiers_notes[current_modifier].get_value() + up);
         }
         break;
@@ -333,12 +333,12 @@ void menu()
 
     if (global_mode != MODE_NORMAL)
     {
-      if (modifier_up.has_been_pressed()) current_entry = 21;
-      if (modifier_mid.has_been_pressed()) current_entry = 23;
-      if (modifier_down.has_been_pressed()) current_entry = 25;
-      if (modifier_sub_up.has_been_pressed()) current_entry = 27;
-      if (modifier_sub_down.has_been_pressed()) current_entry = 29;
-      if (octave.has_been_pressed()) current_entry = 31;
+      if (modifier_up.has_been_pressed()) current_entry = 23;
+      if (modifier_mid.has_been_pressed()) current_entry = 25;
+      if (modifier_down.has_been_pressed()) current_entry = 27;
+      if (modifier_sub_up.has_been_pressed()) current_entry = 29;
+      if (modifier_sub_down.has_been_pressed()) current_entry = 31;
+      if (octave.has_been_pressed()) current_entry = 21;
     }
     else
     {
