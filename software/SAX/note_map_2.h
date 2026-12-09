@@ -379,4 +379,9 @@ switch (current_touch) {
   case 9080034:
     down_preset.manual_input(1);
     break;
+    case 13274210:
+    tap.add_tap();
+    break;
+
+
 }
