@@ -208,7 +208,7 @@ else {
 
 
 
-switch (current_touch_no_mod) {
+  switch (current_touch_no_mod) {
 
     case 2048:  //A# bass
       note[0] = 46;
@@ -368,6 +368,15 @@ switch (current_touch_no_mod) {
       note[0] = 64;
       break;
   }
+}
 
-
+/*Serial.println(current_touch);
+delay(500);*/
+switch (current_touch) {
+  case 13282530:
+    up_preset.manual_input(1);
+    break;
+  case 9080034:
+    down_preset.manual_input(1);
+    break;
 }
