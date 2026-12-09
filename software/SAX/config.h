@@ -8,6 +8,7 @@
 #if (SN == 2)
 #define BOARD_VERSION 42
 #define NOTE_MAPPING "note_map_2.h"
+#define N_MODIFIERS 6
 #endif
 
 
