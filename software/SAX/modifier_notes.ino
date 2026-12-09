@@ -41,11 +41,28 @@ String modifier_note::get_action_name()
   }
 }
 
-char modifier_note::get_display_name()
+char modifier_note::get_short_action_name()
 {
-  if (action == MODIFIER_CHORD) return _chord.get_name();
-  if (action == MODIFIER_ARP) return arp.get_name();
-  return 0;
+  switch (action)
+  {
+    case MODIFIER_CHORD:
+      return 'C';
+    case MODIFIER_ARP:
+      return 'A';
+    case MODIFIER_TEMPORARY_TRANSPOSE:
+      return 'T';
+    case MODIFIER_PERMANENT_TRANSPOSE:
+      return 'P';
+    default:
+      return 'O';
+  }
+}
+
+String modifier_note::get_display_name()
+{
+  if (action == MODIFIER_CHORD) return String(_chord.get_name());
+  if (action == MODIFIER_ARP) return String(arp.get_name());
+	else return String(value);
 }
 
 void modifier_note::set_temporary_transpose(int8_t _temporary_transpose)

@@ -28,7 +28,8 @@ class modifier_note
     byte get_action();
     int8_t get_value();
     String get_action_name();
-    char get_display_name();
+    char get_short_action_name();
+    String get_display_name();
 
     void set_temporary_transpose(int8_t _temporary_transpose);
     void set_permanent_transpose(int8_t _permanent_transpose);
