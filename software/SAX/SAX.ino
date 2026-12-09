@@ -122,8 +122,8 @@ TES_Button up_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button down_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button right_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button left_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
-TES_Button *modifiers[6] = { &modifier_up, &modifier_mid, &modifier_down, &modifier_sub_up, &modifier_sub_down, &octave };
-modifier_note modifiers_notes[6];
+TES_Button *modifiers[N_MODIFIERS] = { &octave, &modifier_up, &modifier_mid, &modifier_down, &modifier_sub_up, &modifier_sub_down };
+modifier_note modifiers_notes[N_MODIFIERS];
 TES_Button up_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button down_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 
@@ -258,21 +258,7 @@ void setup() {
   strip.begin();  // initialize strip (required!)
   strand.splash();
   delay(200);
-  for (int i = 0; i < 6; i++) modifiers_notes[i].set_action(MODIFIER_DISABLED);
-  for (int i = 0; i < 6 && i < 3; i++) modifiers_notes[i].set_action(MODIFIER_CHORD);
-  modifiers_notes[3].set_action(MODIFIER_PERMANENT_TRANSPOSE);
-  modifiers_notes[4].set_action(MODIFIER_PERMANENT_TRANSPOSE);
-  modifiers_notes[5].set_action(MODIFIER_TEMPORARY_TRANSPOSE);
-  for (int i = 0; i < 3; i++) modifiers_notes[i].set_value(i);
-  modifiers_notes[3].set_value(+12);
-  modifiers_notes[4].set_value(-12);
-  modifiers_notes[5].set_value(+12);
-  for (int i = 0; i < 6; i++) {
-    modifiers_notes[i].load_arp(i % N_ARP);
-    modifiers_notes[i].load_chord(i % N_CHORD);
-    modifiers_notes[i].set_permanent_transpose(0);
-    modifiers_notes[i].set_temporary_transpose(0);
-  }
+
 
 
   //joy_X.set_invert(true);
@@ -297,9 +283,23 @@ void setup() {
   batt.update();
 //batt.display_percentage();
 #ifdef FIRST_FLASH
-  eeprom_init();  // On first loading of this code only for teensy
+  eeprom_init();
+  for (int i = 0; i < N_MODIFIERS; i++) modifiers_notes[i].set_action(MODIFIER_DISABLED);
+  for (int i = 0; i < N_MODIFIERS && i < 3; i++) modifiers_notes[i].set_action(MODIFIER_CHORD);
+  modifiers_notes[3].set_action(MODIFIER_PERMANENT_TRANSPOSE);
+  modifiers_notes[4].set_action(MODIFIER_PERMANENT_TRANSPOSE);
+  modifiers_notes[5].set_action(MODIFIER_TEMPORARY_TRANSPOSE);
+  for (int i = 0; i < 3; i++) modifiers_notes[i].set_value(i);
+  modifiers_notes[3].set_value(+12);
+  modifiers_notes[4].set_value(-12);
+  modifiers_notes[5].set_value(+12);
+  for (int i = 0; i < N_MODIFIERS; i++) {
+    modifiers_notes[i].load_arp(i % N_ARP);
+    modifiers_notes[i].load_chord(i % N_CHORD);
+    modifiers_notes[i].set_permanent_transpose(0);
+    modifiers_notes[i].set_temporary_transpose(0);
+  }
 #endif
-  // TESTING
 
 
 
@@ -478,27 +478,27 @@ void loop() {
 
 
 
-  for (byte i = 0; i < 6; i++) (modifiers[i]->update());
+  for (byte i = 0; i < N_MODIFIERS; i++) (modifiers[i]->update());
 
   /****************************
             MODIFIERS
   */
   if (global_mode != MODE_NORMAL) {
-    for (byte i = 0; i < 6; i++)
-      if (modifiers[i]->has_been_pressed()) {
-        modifiers_notes[i].pressed();
-      }
-    for (byte i = 0; i < 6; i++)
-      if (modifiers[i]->has_been_released()) {
-        modifiers_notes[i].released();
-      }
-    for (byte i = 0; i < 6; i++) modifiers_notes[i].update_pressed(modifiers[i]->is_pressed());
+    for (byte i = 0; i < N_MODIFIERS; i++)
+      if (modifiers[i]->has_been_pressed()) modifiers_notes[i].pressed();
+    for (byte i = 0; i < N_MODIFIERS; i++)
+      if (modifiers[i]->has_been_released()) modifiers_notes[i].released();
+
+    for (byte i = 0; i < N_MODIFIERS; i++) modifiers_notes[i].update_pressed(modifiers[i]->is_pressed());
     modifier_permanent_transpose = 0;
     modifier_temporary_transpose = 0;
-    for (byte i = 0; i < 6; i++) { 
-
-      if (modifiers_notes[i].get_action() == MODIFIER_PERMANENT_TRANSPOSE && modifiers_notes[i].has_been_released()) {modifier_permanent_transpose += modifiers_notes[i].get_value();}
+    for (byte i = 0; i < N_MODIFIERS; i++) {
+      if (modifiers_notes[i].get_action() == MODIFIER_PERMANENT_TRANSPOSE && modifiers_notes[i].has_been_released()) {
+        modifier_permanent_transpose += modifiers_notes[i].get_value();
+      }
     }
+
+
     int8_t oct = modifier_permanent_transpose / 12;
     midi_octave += oct;
     midi_transpose += modifier_permanent_transpose - 12 * oct;
@@ -536,6 +536,4 @@ void loop() {
     joy_SW.reset();
     menu();
   }
-  //if (joy_SW.has_been_pressed()) delta_mode = !delta_mode;
-  // if (modifier_sub_up.is_pressed() && modifier_sub_down.is_pressed()) menu();
 }
