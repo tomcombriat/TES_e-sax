@@ -1,6 +1,9 @@
 #ifndef _CONFIG_
 #define _CONFIG_
 
+
+#define VERSION_NUMBER "2.0"
+
 #define SN 2
 //#define FIRST_FLASH // to initialize the eeprom
 //#define NOTE_CONFIG DEC

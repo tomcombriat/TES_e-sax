@@ -252,9 +252,13 @@ void setup() {
   display.setTextColor(1, 0);
   display.setTextSize(4);
   display.print("TES");
-  display.setCursor(35, 50);
+  display.setCursor(10, 50);
   display.setTextSize(2);
   display.print("e-Sax");
+  display.setCursor(90, 55);
+  display.setTextSize(1);
+  display.print("v.");
+  display.print(VERSION_NUMBER);
   display.display();
   strip.begin();  // initialize strip (required!)
   strand.splash();
