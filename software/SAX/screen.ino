@@ -235,12 +235,10 @@ void screen::draw_standby_screen(int8_t& _octave, int8_t& _transpose, byte _glob
 
     if (delta_mode) {
       display.setCursor(0, 25);
-     /* display.setTextSize(6);
+      /* display.setTextSize(6);
       display.print("D");*/
       display.setTextSize(3);
       display.print("D");
-
-
     }
     display.setTextSize(2);
     display.setCursor(100, 15);
@@ -283,8 +281,13 @@ void screen::draw_standby_screen(int8_t& _octave, int8_t& _transpose, byte _glob
 
       // Tempo
       display.setCursor(55, 0);
-       display.setTextSize(2);
-       display.print(tap.get_tempo());
+      display.setTextSize(2);
+      display.print(tap.get_tempo());
+
+      // Modifier order
+      display.setCursor(70, 20);
+      display.setTextSize(1);
+      display.print(modifier_orders[modifier_order]);
     }
 
     // Battery
@@ -298,8 +301,6 @@ void screen::draw_standby_screen(int8_t& _octave, int8_t& _transpose, byte _glob
     display.setTextSize(1);
     display.setCursor(17, 40);
     display.print(loaded_preset);  // getting out of my logic… bah.
-
-
   }
 }
 
