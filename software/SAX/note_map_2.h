@@ -1,6 +1,8 @@
 
 octave.manual_input(bool(current_touch & 0b000000000000000000000001));
 
+unsigned int current_touch_no_oct = current_touch & (0b011111111111111111111110);
+
 if (global_mode == MODE_NORMAL) {
 
 
@@ -370,16 +372,16 @@ else {
   }
 }
 
-/*Serial.println(current_touch);
+/*Serial.println(current_touch_no_oct);
 delay(500);*/
-switch (current_touch) {
-  case 13282530:
+switch (current_touch_no_oct) {
+  case 4893922:
     up_preset.manual_input(1);
     break;
-  case 9080034:
+  case 691426:
     down_preset.manual_input(1);
     break;
-    case 13274210:
+    case 4885602:
     tap.add_tap();
     break;
 
