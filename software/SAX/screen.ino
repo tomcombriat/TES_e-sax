@@ -268,7 +268,7 @@ void screen::draw_standby_screen(int8_t& _octave, int8_t& _transpose, byte _glob
       display.print(modifiers_notes[2].get_short_action_name());
       display.print(":");
       display.print(modifiers_notes[2].get_display_name());
-      display.setCursor(55, 22);
+      display.setCursor(28, 30);
       display.print(modifiers_notes[3].get_short_action_name());
       display.print(":");
       display.print(modifiers_notes[3].get_display_name());
