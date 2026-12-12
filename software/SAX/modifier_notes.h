@@ -32,9 +32,7 @@ class modifier_note
     String get_display_name();
 
     void set_temporary_transpose(int8_t _temporary_transpose);
-    void set_permanent_transpose(int8_t _permanent_transpose);
     int8_t get_temporary_transpose();
-    int8_t get_permanent_transpose();
 
     void pressed();
     void released();
@@ -58,7 +56,6 @@ class modifier_note
     byte action = MODIFIER_DISABLED;
     int8_t value = 0;
     int8_t temporary_transpose = 0;
-    int8_t permanent_transpose = 0;
     bool currently_pressed = false;
     bool pressed_event = false;
     bool released_event = false;

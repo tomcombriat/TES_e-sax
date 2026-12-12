@@ -70,20 +70,14 @@ void modifier_note::set_temporary_transpose(int8_t _temporary_transpose)
   temporary_transpose = _temporary_transpose;
 }
 
-void modifier_note::set_permanent_transpose(int8_t _permanent_transpose)
-{
-  permanent_transpose = _permanent_transpose;
-}
+
 
 int8_t modifier_note::get_temporary_transpose()
 {
   return temporary_transpose;
 }
 
-int8_t modifier_note::get_permanent_transpose()
-{
-  return permanent_transpose;
-}
+
 
 void modifier_note::pressed()
 {
@@ -101,7 +95,6 @@ void modifier_note::released()
   currently_pressed = false;
 
   if (action == MODIFIER_TEMPORARY_TRANSPOSE) temporary_transpose -= value;
-	// else if (action == MODIFIER_PERMANENT_TRANSPOSE) permanent_transpose += value;
   else if (action == MODIFIER_ARP) arp.stop();
 }
 
