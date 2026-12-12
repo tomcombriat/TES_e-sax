@@ -123,7 +123,7 @@ TES_Button down_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button right_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button left_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button *modifiers[N_MODIFIERS] = { &octave, &modifier_up, &modifier_mid, &modifier_down, &modifier_sub_up, &modifier_sub_down };
-String modifiers_name[N_MODIFIERS] = {"Oct", "Up", "Mid", "Down", "Sub Up", "Sub Down"};
+String modifiers_name[N_MODIFIERS] = {"Oct", "Up", "Mid", "Down", "SubUp", "SubDown"};
 modifier_note modifiers_notes[N_MODIFIERS];
 TES_Button up_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button down_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
@@ -284,7 +284,64 @@ void setup() {
   batt.update();
 //batt.display_percentage();
 #ifdef FIRST_FLASH
-  eeprom_init();
+
+///// FACTORY PRESET 0
+global_mode = MODE_EWI;
+ for (byte i=0;i<4;i++)  modifiers_notes[i].set_action(MODIFIER_TEMPORARY_TRANSPOSE);
+ modifiers_notes[0].set_value(+12);
+ modifiers_notes[1].set_value(1);
+ modifiers_notes[2].set_value(-1);
+ modifiers_notes[3].set_value(7);
+
+ modifiers_notes[4].set_action(MODIFIER_PERMANENT_TRANSPOSE);
+ modifiers_notes[4].set_value(12);
+ modifiers_notes[5].set_action(MODIFIER_PERMANENT_TRANSPOSE);
+ modifiers_notes[5].set_value(-12);
+ pitchbend_enable = true;
+ HQ_breath = true;
+
+ eeprom_init(); // setting all to this
+
+ ///// FACTORY PRESET 1
+modifiers_notes[1].set_action(MODIFIER_ARP);
+modifiers_notes[1].load_arp(1);
+modifiers_notes[2].set_action(MODIFIER_ARP);
+modifiers_notes[2].load_arp(2);
+modifiers_notes[3].set_action(MODIFIER_ARP);
+modifiers_notes[3].load_arp(0);
+preset_save(1);
+
+ ///// FACTORY PRESET 2
+modifiers_notes[1].set_action(MODIFIER_CHORD);
+modifiers_notes[1].load_chord(4);
+modifiers_notes[2].set_action(MODIFIER_CHORD);
+modifiers_notes[2].load_chord(3);
+modifiers_notes[3].set_action(MODIFIER_CHORD);
+modifiers_notes[3].load_chord(2);
+preset_save(2);
+
+////// FACTORY PRESET 3
+global_mode = MODE_NORMAL;
+preset_save(3);
+
+ ///// FACTORY PRESET 4
+ global_mode = MODE_EWI;
+modifiers_notes[1].set_action(MODIFIER_CHORD);
+modifiers_notes[1].load_chord(9);
+modifiers_notes[2].set_action(MODIFIER_CHORD);
+modifiers_notes[2].load_arp(2);
+modifiers_notes[3].set_action(MODIFIER_ARP);
+modifiers_notes[3].load_arp(0);
+modifier_order = 1;
+preset_save(4);
+
+modifier_order = 0;
+preset_save(5);
+
+
+
+/*
+ 
   for (int i = 0; i < N_MODIFIERS; i++) modifiers_notes[i].set_action(MODIFIER_DISABLED);
   for (int i = 0; i < N_MODIFIERS && i < 3; i++) modifiers_notes[i].set_action(MODIFIER_CHORD);
   modifiers_notes[3].set_action(MODIFIER_PERMANENT_TRANSPOSE);
@@ -298,8 +355,9 @@ void setup() {
     modifiers_notes[i].load_arp(i % N_ARP);
     modifiers_notes[i].load_chord(i % N_CHORD);
     modifiers_notes[i].set_permanent_transpose(0);
-    modifiers_notes[i].set_temporary_transpose(0);
-  }
+    modifiers_notes[i].set_temporary_transpose(0);*/
+
+  
 #endif
 
 
