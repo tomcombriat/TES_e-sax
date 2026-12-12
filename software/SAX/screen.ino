@@ -234,62 +234,72 @@ void screen::draw_standby_screen(int8_t& _octave, int8_t& _transpose, byte _glob
     display.fillRect(0, 58, joystick_bis, 5, 1);
 
     if (delta_mode) {
-      display.setCursor(0, 0);
-      display.setTextSize(6);
+      display.setCursor(0, 25);
+     /* display.setTextSize(6);
+      display.print("D");*/
+      display.setTextSize(3);
       display.print("D");
+
+
     }
     display.setTextSize(2);
-    display.setCursor(100, 5);
+    display.setCursor(100, 15);
     display.print(octave);
-    display.setCursor(100, 30);
+    display.setCursor(100, 35);
     display.print(transpose);
 
     display.setTextSize(3);
-    display.setCursor(40, 25);
+    display.setCursor(0, 0);
     display.print(global_modes[global_mode]);
     if (global_mode == MODE_EWI) {
       display.setTextSize(1);
-      display.setCursor(28, 0);
       // display.print(modifier_orders[modifier_order]);
 
 
-      display.setCursor(40, 0);
+      display.setCursor(20, 0);
       display.print(modifiers_notes[0].get_short_action_name());
       display.print(":");
       display.print(modifiers_notes[0].get_display_name());
-    display.setCursor(40, 10);
+      display.setCursor(28, 10);
       display.print(modifiers_notes[1].get_short_action_name());
       display.print(":");
       display.print(modifiers_notes[1].get_display_name());
-      display.setCursor(64, 12);
+      display.setCursor(28, 20);
       display.print(modifiers_notes[2].get_short_action_name());
       display.print(":");
       display.print(modifiers_notes[2].get_display_name());
-      display.setCursor(64, 22);
+      display.setCursor(55, 22);
       display.print(modifiers_notes[3].get_short_action_name());
       display.print(":");
       display.print(modifiers_notes[3].get_display_name());
-      display.setCursor(64, 32);
+      display.setCursor(55, 32);
       display.print(modifiers_notes[4].get_short_action_name());
       display.print(":");
       display.print(modifiers_notes[4].get_display_name());
-      display.setCursor(64, 42);
+      display.setCursor(55, 42);
       display.print(modifiers_notes[5].get_short_action_name());
       display.print(":");
       display.print(modifiers_notes[5].get_display_name());
+
+      // Tempo
+      display.setCursor(55, 0);
+       display.setTextSize(2);
+       display.print(tap.get_tempo());
     }
 
     // Battery
-    display.drawFastHLine(78, 0, 18, 1);
-    display.drawFastHLine(78, 8, 19, 1);
-    display.drawFastVLine(78, 0, 8, 1);
-    display.drawFastVLine(96, 0, 8, 1);
-    display.fillRect(80, 2, batterie >> 4, 5, 1);
+    display.drawFastHLine(109, 0, 18, 1);
+    display.drawFastHLine(109, 8, 18, 1);
+    display.drawFastVLine(109, 0, 8, 1);
+    display.drawFastVLine(127, 0, 8, 1);
+    display.fillRect(111, 2, batterie >> 4, 5, 1);
 
     // Loaded preset
     display.setTextSize(1);
-    display.setCursor(27, 40);
+    display.setCursor(17, 40);
     display.print(loaded_preset);  // getting out of my logic… bah.
+
+
   }
 }
 
