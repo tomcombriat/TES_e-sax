@@ -39,6 +39,8 @@ class arpegio_mono
     int get_duration_scaling();
     unsigned int get_N_notes();
     int * get_notes();
+    void set_random(bool);
+    bool get_random();
 
 
   private:
@@ -55,6 +57,8 @@ class arpegio_mono
     short previous_note;
     bool paused;
     int sustain_scaling = 127; // for shutting down the note before its real end (very electro): 127: full length, 0: no length.
+    bool random_arp;
+
 };
 
 
