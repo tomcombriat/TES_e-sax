@@ -49,6 +49,11 @@ bool note_manager::update() {
 
 #include NOTE_MAPPING
 
+for (byte i=0;i<POLYPHONY;i++)
+{
+  if (note[i] != 0) note[i] += midi_transpose + 12*midi_octave;
+}
+
 
 
   if (global_mode != MODE_NORMAL)
