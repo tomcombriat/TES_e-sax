@@ -63,9 +63,6 @@ byte modifier_order = 0;
 
 #define SUB_MODIFIER_RESPONSE_TIME 20
 #define MODIFIER_RESPONSE_TIME 20
-#define JOYSTICK_RESPONSE_TIME 10
-#define JOYSTICK_SAFETY 30
-#define JOYSTICK_DEAD_ZONE 10
 #define BATTERY_RESPONSE_TIME 3000
 #define BREATH_RESPONSE_TIME 1
 #define CC_DELTA_TIME 40
@@ -102,8 +99,8 @@ Adafruit_NeoPixel strip(NUM_LEDS, LED_DATA_PIN, NEO_GRBW + NEO_KHZ800);
 /***************************/
 /****** ANALOG INPUTS ******/
 /***************************/
-analog_input joy_Y(JOYY_PIN, 0, JOYSTICK_RESPONSE_TIME);
-analog_input joy_X(JOYX_PIN, 0, JOYSTICK_RESPONSE_TIME);
+analog_input joy_Y(JOYY_PIN, 0, JOY_RESPONSE_TIME,JOYX_INVERTED);
+analog_input joy_X(JOYX_PIN, 0, JOY_RESPONSE_TIME,JOYY_INVERTED);
 //analog_input breath(PA1, 0, BREATH_RESPONSE_TIME, 20);
 curved_analog_input breath(BREATH_PIN, 4055 * 2, 0, BREATH_RESPONSE_TIME, 7, 7);
 
@@ -111,7 +108,7 @@ curved_analog_input breath(BREATH_PIN, 4055 * 2, 0, BREATH_RESPONSE_TIME, 7, 7);
 /***************************/
 /********* BUTTONS *********/
 /***************************/
-TES_Button joy_SW(JOY_BUTTON_PIN, false, JOYSTICK_RESPONSE_TIME);
+TES_Button joy_SW(JOY_BUTTON_PIN, false, JOY_RESPONSE_TIME);
 TES_Button octave(-1, true, MODIFIER_RESPONSE_TIME);
 TES_Button modifier_up(-1, true, MODIFIER_RESPONSE_TIME);
 TES_Button modifier_mid(-1, true, MODIFIER_RESPONSE_TIME);
@@ -199,7 +196,7 @@ pitchbend PB;
 /*****************************/
 /**** BATTERY ****************/
 /*****************************/
-battery batt(BATT_PIN, 2360, 3200, BATTERY_RESPONSE_TIME);
+battery batt(BATT_PIN, 1650, 2100, BATTERY_RESPONSE_TIME);
 
 /*****************************
    STRAND
@@ -307,11 +304,11 @@ global_mode = MODE_EWI;
  eeprom_init(); // setting all to this
 
  ///// FACTORY PRESET 1
-modifiers_notes[1].set_action(MODIFIER_ARP);
+modifiers_notes[1].set_action(MODIFIER_ARP_RAND);
 modifiers_notes[1].load_arp(1);
-modifiers_notes[2].set_action(MODIFIER_ARP);
+modifiers_notes[2].set_action(MODIFIER_ARP_RAND);
 modifiers_notes[2].load_arp(2);
-modifiers_notes[3].set_action(MODIFIER_ARP);
+modifiers_notes[3].set_action(MODIFIER_ARP_RAND);
 modifiers_notes[3].load_arp(0);
 preset_save(1);
 
@@ -334,7 +331,7 @@ modifiers_notes[1].set_action(MODIFIER_CHORD);
 modifiers_notes[1].load_chord(9);
 modifiers_notes[2].set_action(MODIFIER_CHORD);
 modifiers_notes[2].load_arp(2);
-modifiers_notes[3].set_action(MODIFIER_ARP);
+modifiers_notes[3].set_action(MODIFIER_ARP_RAND);
 modifiers_notes[3].load_arp(0);
 modifier_order = 1;
 preset_save(4);
@@ -344,22 +341,7 @@ preset_save(5);
 
 
 
-/*
- 
-  for (int i = 0; i < N_MODIFIERS; i++) modifiers_notes[i].set_action(MODIFIER_DISABLED);
-  for (int i = 0; i < N_MODIFIERS && i < 3; i++) modifiers_notes[i].set_action(MODIFIER_CHORD);
-  modifiers_notes[3].set_action(MODIFIER_PERMANENT_TRANSPOSE);
-  modifiers_notes[4].set_action(MODIFIER_PERMANENT_TRANSPOSE);
-  modifiers_notes[5].set_action(MODIFIER_TEMPORARY_TRANSPOSE);
-  for (int i = 0; i < 3; i++) modifiers_notes[i].set_value(i);
-  modifiers_notes[3].set_value(+12);
-  modifiers_notes[4].set_value(-12);
-  modifiers_notes[5].set_value(+12);
-  for (int i = 0; i < N_MODIFIERS; i++) {
-    modifiers_notes[i].load_arp(i % N_ARP);
-    modifiers_notes[i].load_chord(i % N_CHORD);
-    modifiers_notes[i].set_permanent_transpose(0);
-    modifiers_notes[i].set_temporary_transpose(0);*/
+
 
   
 #endif
@@ -408,18 +390,7 @@ void loop() {
   down_preset.update();
   if (LED_mode) strand.update();
 
-  /*
-    Serial.print(analogRead(A4));
-    Serial.print(" ");
-    Serial.print(joy_Y.up_down());
-    Serial.print(" ");
-    Serial.print(joy_X.up_down());
-    Serial.print(" ");
-    Serial.println(analogRead(A3));
-  */
-
-  // Serial.println(breath.value());
-
+ 
 
   /***********************************
      NEW NOTE
@@ -513,7 +484,10 @@ void loop() {
 
   X_CC.update();
   if (pitchbend_enable) PB.update();
-  else Y_CC.update();
+  else if (Y_CC.update()){
+   if (Y_CC.get_control() == 72)  // ARP smaller duration time binded to this midi CC
+      for (byte i = 0; i < N_MODIFIERS; i++) (modifiers_notes[i].set_arp_sustain(Y_CC.get_value()));
+  }
 
 
 
