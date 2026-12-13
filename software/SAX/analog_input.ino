@@ -15,13 +15,14 @@
 analog_input::analog_input() {};
 
 
-analog_input::analog_input(int _pin, int _biais, unsigned long _response_time, float _scaling_factor)
+analog_input::analog_input(int _pin, int _biais, unsigned long _response_time, bool _inverted, float _scaling_factor)
 {
   pin = _pin;
   biais = _biais;
   response_time = _response_time;
   pinMode(pin, INPUT);
   scaling_factor = _scaling_factor;
+  inverted = _inverted;
   min_value = -10000;
   max_value = 10000;
 
@@ -53,8 +54,8 @@ bool analog_input::update()
 
     if (value != previous_raw_value)
     {
-      if (previous_raw_value > 100 && value < 100) up = 1;
-      else if (previous_raw_value < -100 && value > -100) up = -1;
+      if (previous_raw_value > (MAX_ADC>>3) && value < (MAX_ADC>>3)) up = 1;
+      else if (previous_raw_value < -(MAX_ADC>>3) && value > -(MAX_ADC>>3)) up = -1;
       else up = 0;
       previous_raw_value = value;
       changed = true;

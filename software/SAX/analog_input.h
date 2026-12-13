@@ -13,13 +13,13 @@
 
 
 
-#define MAX_ADC 1024
+#define MAX_ADC 4096
 
 class analog_input
 {
   public:
     analog_input();
-    analog_input(int _pin, int _biais = 0 , unsigned long _response_time = 0, float _scaling_factor = 1.);
+    analog_input(int _pin, int _biais = 0 , unsigned long _response_time = 0, bool _inverted  = false, float _scaling_factor = 1.);
     
     bool update();
     int value();
