@@ -12,9 +12,11 @@
 */
 
 
+#define N_ACTION 6
 enum modifier_action { MODIFIER_DISABLED,
                        MODIFIER_CHORD,
                        MODIFIER_ARP,
+                       MODIFIER_ARP_RAND,
                        MODIFIER_TEMPORARY_TRANSPOSE,
                        MODIFIER_PERMANENT_TRANSPOSE };
 
@@ -23,9 +25,9 @@ class modifier_note
   public:
     modifier_note();
 
-    void set_action(byte _action);
+    void set_action(int8_t _action);
     void set_value(int8_t _modifier);
-    byte get_action();
+    int8_t get_action();
     int8_t get_value();
     String get_action_name();
     char get_short_action_name();
@@ -46,6 +48,7 @@ class modifier_note
     void stop();
 
     void set_arp(unsigned int N, float * times, int * notes, char _name, String * l_name);
+    void set_arp_sustain(int _sustain_scaling);
     void set_chord(unsigned int N, int * _notes, char _name, String * _long_name);
     void load_arp(unsigned int selected);
     void load_chord(unsigned int selected);
@@ -53,7 +56,7 @@ class modifier_note
   private:
     arpegio_mono arp;
     chord _chord;
-    byte action = MODIFIER_DISABLED;
+    int8_t action = MODIFIER_DISABLED;
     int8_t value = 0;
     int8_t temporary_transpose = 0;
     bool currently_pressed = false;
