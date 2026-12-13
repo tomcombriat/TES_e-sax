@@ -16,7 +16,7 @@
 
 int N_entry = 19;
 int current_entry = 0;
-String transpose_notes[12] = {":C", ":C#", ":D", ":D#", ":E", ":F", ":F#", ":G", ":G#", ":A", ":A#", ":B"};
+String transpose_notes[12] = { ":C", ":C#", ":D", ":D#", ":E", ":F", ":F#", ":G", ":G#", ":A", ":A#", ":B" };
 //char arp_mode[4] = {'N', 'A', 'C', 'R'};
 
 
@@ -25,12 +25,10 @@ String transpose_notes[12] = {":C", ":C#", ":D", ":D#", ":E", ":F", ":F#", ":G",
 
 
 
-void menu()
-{
+void menu() {
 
   bool exit = false;
-  while (!exit)
-  {
+  while (!exit) {
     joy_X.update();
     joy_Y.update();
     ssd.update();
@@ -51,9 +49,7 @@ void menu()
     if (!joy_SW.is_pressed()) up = joy_Y.up_down() + up_menu.has_been_pressed() - down_menu.has_been_pressed();
 
 
-
-    switch (current_entry)
-    {
+    switch (current_entry) {
       case 0:
         ssd.draw_title_value("octave", midi_octave);
         midi_octave += up;
@@ -64,7 +60,7 @@ void menu()
           int ranged_midi_transpose = midi_transpose;
           if (ranged_midi_transpose < 0) ranged_midi_transpose += 12;
           ranged_midi_transpose = ranged_midi_transpose % 12;
-          ssd.draw_title_value("transpose", String (midi_transpose) + transpose_notes[ranged_midi_transpose]);
+          ssd.draw_title_value("transpose", String(midi_transpose) + transpose_notes[ranged_midi_transpose]);
           midi_transpose += up;
 
           break;
@@ -120,14 +116,12 @@ void menu()
 
       case 9:
         ssd.draw_title_value("PB O/1", pitchbend_enable);
-        pitchbend_enable += up;
-        if (!pitchbend_enable)
-        {
+        if (up != 0) pitchbend_enable = !pitchbend_enable;
+        //pitchbend_enable += up;
+        if (!pitchbend_enable) {
           joy_Y.compute_scaling_factor(JOY_BASE_TARGET_RANGE);
           joy_Y.set_min_max(-JOY_BASE_TARGET_RANGE, JOY_BASE_TARGET_RANGE);
-        }
-        else
-        {
+        } else {
           joy_Y.set_min_max(-JOY_PB_TARGET_RANGE, JOY_PB_TARGET_RANGE - 1);
           joy_Y.compute_scaling_factor(JOY_PB_TARGET_RANGE);
         }
@@ -137,8 +131,7 @@ void menu()
         {
           int current_value = pitchbend_amp_CC.get_value();
           ssd.draw_title_value("PitchB Amp", current_value);
-          if (up != 0)
-          {
+          if (up != 0) {
             current_value += up;
             pitchbend_amp_CC.set_value(current_value);
             pitchbend_amp_CC.update();
@@ -167,8 +160,7 @@ void menu()
           if (current_preset > N_presets) current_preset = N_presets - 1;*/
         increment_preset(current_preset, up);
 
-        if (joy_SW.has_been_released())
-        {
+        if (joy_SW.has_been_released()) {
           preset_save(current_preset);
           ssd.draw_single_value("OK");
           ssd.force_update();
@@ -183,8 +175,7 @@ void menu()
           if (current_preset > N_presets) current_preset = N_presets - 1;*/
         increment_preset(current_preset, up);
 
-        if (joy_SW.has_been_released())
-        {
+        if (joy_SW.has_been_released()) {
           preset_recall(current_preset);
           current_preset_loaded = current_preset;
           ssd.draw_single_value("OK");
@@ -199,28 +190,23 @@ void menu()
         ssd.draw_title_value("Calib m/M?");
         //ssd.force_update();
 
-        if (joy_SW.has_been_released())
-        {
+        if (joy_SW.has_been_released()) {
           joy_SW.update();
           ssd.draw_single_value("GO");
           ssd.force_update();
           joy_X.precalibrate_min_max();
           joy_Y.precalibrate_min_max();
-          while (!joy_SW.has_been_released())
-          {
+          while (!joy_SW.has_been_released()) {
             joy_SW.update();
             joy_X.calibrate_min_max();
             joy_Y.calibrate_min_max();
           }
 
 
-          if (!pitchbend_enable)
-          {
+          if (!pitchbend_enable) {
             joy_Y.compute_scaling_factor(JOY_BASE_TARGET_RANGE);
             joy_Y.set_min_max(-JOY_BASE_TARGET_RANGE, JOY_BASE_TARGET_RANGE);
-          }
-          else
-          {
+          } else {
             joy_Y.set_min_max(-JOY_PB_TARGET_RANGE, JOY_PB_TARGET_RANGE - 1);
             joy_Y.compute_scaling_factor(JOY_PB_TARGET_RANGE);
           }
@@ -236,12 +222,12 @@ void menu()
 
 
       case 16:
-        ssd.draw_title_value("HQ breath",  HQ_breath);
+        ssd.draw_title_value("HQ breath", HQ_breath);
         HQ_breath += up;
         break;
 
       case 17:
-        ssd.draw_title_value("LED",  LED_mode);
+        ssd.draw_title_value("LED", LED_mode);
         LED_mode += up;
         break;
 
@@ -252,7 +238,7 @@ void menu()
         break;
 
       case 19:
-        ssd.draw_title_value("Tempo", (int) tap.get_tempo());
+        ssd.draw_title_value("Tempo", (int)tap.get_tempo());
         tap.set_tempo(tap.get_tempo() + up);
         break;
 
@@ -270,12 +256,11 @@ void menu()
       case 31:
         current_modifier = (current_entry - 21) / 2;
         ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_action_name());
-        if (up != 0)
-        {
-          byte action = modifiers_notes[current_modifier].get_action();
-          action += up;
-          if (action > MODIFIER_PERMANENT_TRANSPOSE) action = MODIFIER_DISABLED;
-          modifiers_notes[current_modifier].set_action(action);
+        if (up != 0) {
+          // byte action = modifiers_notes[current_modifier].get_action();
+          //action += up;
+          //if (action > MODIFIER_PERMANENT_TRANSPOSE) action = MODIFIER_DISABLED;
+          modifiers_notes[current_modifier].set_action(modifiers_notes[current_modifier].get_action() + up);
         }
         break;
 
@@ -286,24 +271,19 @@ void menu()
       case 30:
       case 32:
         current_modifier = (current_entry - 22) / 2;
-        if (modifiers_notes[current_modifier].get_action() == MODIFIER_CHORD)
-        {
+        if (modifiers_notes[current_modifier].get_action() == MODIFIER_CHORD) {
           ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_display_name());
           int value = modifiers_notes[current_modifier].get_value() + up;
           if (value < 0) value = N_CHORD - 1;
           if (value >= N_CHORD) value = 0;
           modifiers_notes[current_modifier].load_chord(value);
-        }
-        else if (modifiers_notes[current_modifier].get_action() == MODIFIER_ARP)
-        {
+        } else if (modifiers_notes[current_modifier].get_action() == MODIFIER_ARP) {
           ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_display_name());
           int value = modifiers_notes[current_modifier].get_value() + up;
           if (value < 0) value = N_ARP - 1;
           if (value >= N_ARP) value = 0;
           modifiers_notes[current_modifier].load_arp(value);
-        }
-        else
-        {
+        } else {
           ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_value());
           modifiers_notes[current_modifier].set_value(modifiers_notes[current_modifier].get_value() + up);
         }
@@ -317,8 +297,7 @@ void menu()
 
 
 
-    if (inc_current_entry != 0)
-    {
+    if (inc_current_entry != 0) {
       current_entry += inc_current_entry;
     }
 
@@ -331,23 +310,19 @@ void menu()
     joy_SW.update();
     if (joy_SW.has_been_released_after_long_press()) exit = true;
 
-    if (global_mode != MODE_NORMAL)
-    {
+    if (global_mode != MODE_NORMAL) {
       if (modifier_up.has_been_pressed()) current_entry = 23;
       if (modifier_mid.has_been_pressed()) current_entry = 25;
       if (modifier_down.has_been_pressed()) current_entry = 27;
       if (modifier_sub_up.has_been_pressed()) current_entry = 29;
       if (modifier_sub_down.has_been_pressed()) current_entry = 31;
       if (octave.has_been_pressed()) current_entry = 21;
-    }
-    else
-    {
+    } else {
       if (octave.is_pressed()) current_entry = 0;
       else if (modifier_up.has_been_released() || modifier_mid.has_been_released() || modifier_down.has_been_released()) current_entry = 12;
       if (modifier_sub_up.has_been_released()) current_entry = 13;
       if (modifier_sub_down.has_been_released()) current_entry = 14;
     }
-
   }
 
 
@@ -356,5 +331,4 @@ void menu()
   ssd.clear();
   ssd.draw_standby_screen(midi_octave, midi_transpose, global_mode, delta_mode, X_CC.get_value(), Y_CC.get_value(), tap.get_tempo());
   ssd.force_update();
-
 }
