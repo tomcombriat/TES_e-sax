@@ -36,9 +36,13 @@
 
 // Joystick
 #define JOYX_PIN 27
+#define JOYX_INVERTED true
+#define JOYY_INVERTED false
 #define JOYY_PIN 28
 #define JOY_BUTTON_PIN 22
 #define JOY_RESPONSE_TIME 10
+#define JOYSTICK_SAFETY 30
+#define JOYSTICK_DEAD_ZONE 50
 
 // Battery
 #define BATT_PIN 29
