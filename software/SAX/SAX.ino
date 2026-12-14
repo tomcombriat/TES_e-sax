@@ -99,8 +99,8 @@ Adafruit_NeoPixel strip(NUM_LEDS, LED_DATA_PIN, NEO_GRBW + NEO_KHZ800);
 /***************************/
 /****** ANALOG INPUTS ******/
 /***************************/
-analog_input joy_Y(JOYY_PIN, 0, JOY_RESPONSE_TIME,JOYX_INVERTED);
-analog_input joy_X(JOYX_PIN, 0, JOY_RESPONSE_TIME,JOYY_INVERTED);
+analog_input joy_Y(JOYY_PIN, 0, JOY_RESPONSE_TIME, JOYX_INVERTED);
+analog_input joy_X(JOYX_PIN, 0, JOY_RESPONSE_TIME, JOYY_INVERTED);
 //analog_input breath(PA1, 0, BREATH_RESPONSE_TIME, 20);
 curved_analog_input breath(BREATH_PIN, 4055 * 2, 0, BREATH_RESPONSE_TIME, 7, 7);
 
@@ -120,7 +120,7 @@ TES_Button down_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button right_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button left_menu(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button *modifiers[N_MODIFIERS] = { &octave, &modifier_up, &modifier_mid, &modifier_down, &modifier_sub_up, &modifier_sub_down };
-String modifiers_name[N_MODIFIERS] = {"Oct", "Up", "Mid", "Down", "SubUp", "SubDown"};
+String modifiers_name[N_MODIFIERS] = { "Oct", "Up", "Mid", "Down", "SubUp", "SubDown" };
 modifier_note modifiers_notes[N_MODIFIERS];
 TES_Button up_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
 TES_Button down_preset(-1, true, SUB_MODIFIER_RESPONSE_TIME);
@@ -286,64 +286,64 @@ void setup() {
 //batt.display_percentage();
 #ifdef FIRST_FLASH
 
-///// FACTORY PRESET 0
-global_mode = MODE_EWI;
- for (byte i=0;i<4;i++)  modifiers_notes[i].set_action(MODIFIER_TEMPORARY_TRANSPOSE);
- modifiers_notes[0].set_value(+12);
- modifiers_notes[1].set_value(1);
- modifiers_notes[2].set_value(-1);
- modifiers_notes[3].set_value(7);
+  ///// FACTORY PRESET 0
+  global_mode = MODE_EWI;
+  for (byte i = 0; i < 4; i++) modifiers_notes[i].set_action(MODIFIER_TEMPORARY_TRANSPOSE);
+  modifiers_notes[0].set_value(+12);
+  modifiers_notes[1].set_value(1);
+  modifiers_notes[2].set_value(-1);
+  modifiers_notes[3].set_value(7);
 
- modifiers_notes[4].set_action(MODIFIER_PERMANENT_TRANSPOSE);
- modifiers_notes[4].set_value(12);
- modifiers_notes[5].set_action(MODIFIER_PERMANENT_TRANSPOSE);
- modifiers_notes[5].set_value(-12);
- pitchbend_enable = true;
- HQ_breath = true;
+  modifiers_notes[4].set_action(MODIFIER_PERMANENT_TRANSPOSE);
+  modifiers_notes[4].set_value(12);
+  modifiers_notes[5].set_action(MODIFIER_PERMANENT_TRANSPOSE);
+  modifiers_notes[5].set_value(-12);
+  pitchbend_enable = true;
+  HQ_breath = true;
 
- eeprom_init(); // setting all to this
+  eeprom_init();  // setting all to this
 
- ///// FACTORY PRESET 1
-modifiers_notes[1].set_action(MODIFIER_ARP_RAND);
-modifiers_notes[1].load_arp(1);
-modifiers_notes[2].set_action(MODIFIER_ARP_RAND);
-modifiers_notes[2].load_arp(2);
-modifiers_notes[3].set_action(MODIFIER_ARP_RAND);
-modifiers_notes[3].load_arp(0);
-preset_save(1);
+  ///// FACTORY PRESET 1
+  modifiers_notes[1].set_action(MODIFIER_ARP_RAND);
+  modifiers_notes[1].load_arp(1);
+  modifiers_notes[2].set_action(MODIFIER_ARP_RAND);
+  modifiers_notes[2].load_arp(2);
+  modifiers_notes[3].set_action(MODIFIER_ARP_RAND);
+  modifiers_notes[3].load_arp(0);
+  preset_save(1);
 
- ///// FACTORY PRESET 2
-modifiers_notes[1].set_action(MODIFIER_CHORD);
-modifiers_notes[1].load_chord(4);
-modifiers_notes[2].set_action(MODIFIER_CHORD);
-modifiers_notes[2].load_chord(3);
-modifiers_notes[3].set_action(MODIFIER_CHORD);
-modifiers_notes[3].load_chord(2);
-preset_save(2);
+  ///// FACTORY PRESET 2
+  modifiers_notes[1].set_action(MODIFIER_CHORD);
+  modifiers_notes[1].load_chord(4);
+  modifiers_notes[2].set_action(MODIFIER_CHORD);
+  modifiers_notes[2].load_chord(3);
+  modifiers_notes[3].set_action(MODIFIER_CHORD);
+  modifiers_notes[3].load_chord(2);
+  preset_save(2);
 
-////// FACTORY PRESET 3
-global_mode = MODE_NORMAL;
-preset_save(3);
+  ////// FACTORY PRESET 3
+  global_mode = MODE_NORMAL;
+  preset_save(3);
 
- ///// FACTORY PRESET 4
- global_mode = MODE_EWI;
-modifiers_notes[1].set_action(MODIFIER_CHORD);
-modifiers_notes[1].load_chord(9);
-modifiers_notes[2].set_action(MODIFIER_CHORD);
-modifiers_notes[2].load_arp(2);
-modifiers_notes[3].set_action(MODIFIER_ARP_RAND);
-modifiers_notes[3].load_arp(0);
-modifier_order = 1;
-preset_save(4);
+  ///// FACTORY PRESET 4
+  global_mode = MODE_EWI;
+  modifiers_notes[1].set_action(MODIFIER_CHORD);
+  modifiers_notes[1].load_chord(9);
+  modifiers_notes[2].set_action(MODIFIER_CHORD);
+  modifiers_notes[2].load_arp(2);
+  modifiers_notes[3].set_action(MODIFIER_ARP_RAND);
+  modifiers_notes[3].load_arp(0);
+  modifier_order = 1;
+  preset_save(4);
 
-modifier_order = 0;
-preset_save(5);
-
-
+  modifier_order = 0;
+  preset_save(5);
 
 
 
-  
+
+
+
 #endif
 
 
@@ -390,7 +390,7 @@ void loop() {
   down_preset.update();
   if (LED_mode) strand.update();
 
- 
+
 
   /***********************************
      NEW NOTE
@@ -484,8 +484,8 @@ void loop() {
 
   X_CC.update();
   if (pitchbend_enable) PB.update();
-  else if (Y_CC.update()){
-   if (Y_CC.get_control() == 72)  // ARP smaller duration time binded to this midi CC
+  else if (Y_CC.update()) {
+    if (Y_CC.get_control() == 72)  // ARP smaller duration time binded to this midi CC
       for (byte i = 0; i < N_MODIFIERS; i++) (modifiers_notes[i].set_arp_sustain(Y_CC.get_value()));
   }
 
@@ -515,11 +515,15 @@ void loop() {
 
 
 
-  for (byte i = 0; i < N_MODIFIERS; i++) (modifiers[i]->update());
+
+
+
 
   /****************************
             MODIFIERS
   */
+
+  for (byte i = 0; i < N_MODIFIERS; i++) (modifiers[i]->update());
   if (global_mode != MODE_NORMAL) {
     for (byte i = 0; i < N_MODIFIERS; i++)
       if (modifiers[i]->has_been_pressed()) modifiers_notes[i].pressed();
@@ -528,7 +532,7 @@ void loop() {
 
     for (byte i = 0; i < N_MODIFIERS; i++) modifiers_notes[i].update_pressed(modifiers[i]->is_pressed());
     modifier_permanent_transpose = 0;
-    modifier_temporary_transpose = 0;
+    //modifier_temporary_transpose = 0;
     for (byte i = 0; i < N_MODIFIERS; i++) {
       if (modifiers_notes[i].get_action() == MODIFIER_PERMANENT_TRANSPOSE && modifiers_notes[i].has_been_released()) {
         modifier_permanent_transpose += modifiers_notes[i].get_value();
@@ -545,6 +549,14 @@ void loop() {
     } else if (midi_transpose <= -12) {
       midi_octave -= 1;
       midi_transpose += 12;
+    }
+
+    /*****************
+    TAP TEMPO
+    */
+    if (tap.has_changed())
+    {
+       for (byte i = 0; i < N_MODIFIERS; i++) modifiers_notes[i].set_tempo(tap.get_tempo_time());
     }
   }
 

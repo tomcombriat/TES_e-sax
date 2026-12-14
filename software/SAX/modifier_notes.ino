@@ -30,6 +30,11 @@ void modifier_note::set_arp_sustain(int _sustain_scaling)
   if ((action == MODIFIER_ARP) || (action==MODIFIER_ARP_RAND) ) arp.set_sustain_scaling(_sustain_scaling);
 }
 
+void modifier_note::set_tempo(unsigned long _tempo)
+{
+    if ((action == MODIFIER_ARP) || (action==MODIFIER_ARP_RAND) ) arp.set_tempo(_tempo);
+}
+
 String modifier_note::get_action_name() {
   switch (action) {
     case MODIFIER_CHORD:

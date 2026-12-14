@@ -82,7 +82,7 @@ void tap_tempo::set_tempo(unsigned int _tempo)
   tap_time = 60000 / tempo;
 }
 
-bool tap_tempo::has_change()
+bool tap_tempo::has_changed()
 {
   if (tap_time != previous_tap_time)
   {

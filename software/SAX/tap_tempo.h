@@ -29,7 +29,7 @@ class tap_tempo
     unsigned long get_tempo_time();
     unsigned int get_tempo();
     void set_tempo(unsigned int);
-    bool has_change();
+    bool has_changed();
 
   private:
     int N_tap = 0, last_entered = 0;

@@ -49,6 +49,7 @@ class modifier_note
 
     void set_arp(unsigned int N, float * times, int * notes, char _name, String * l_name);
     void set_arp_sustain(int _sustain_scaling);
+    void set_tempo(unsigned long);
     void set_chord(unsigned int N, int * _notes, char _name, String * _long_name);
     void load_arp(unsigned int selected);
     void load_chord(unsigned int selected);
