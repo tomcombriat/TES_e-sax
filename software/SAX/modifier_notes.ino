@@ -139,8 +139,11 @@ bool modifier_note::apply(byte* note, byte* previous_note) {
   }
 
   if ((action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) && arp.is_started()) {
+    if (note[0] !=0){
     arp.change(note[0]);
     note[0] = arp.next();
+    }
+    else arp.stop();
   }
 
   if (action == MODIFIER_CHORD && currently_pressed) {

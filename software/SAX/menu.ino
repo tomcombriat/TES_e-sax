@@ -277,7 +277,7 @@ void menu() {
           if (value < 0) value = N_CHORD - 1;
           if (value >= N_CHORD) value = 0;
           modifiers_notes[current_modifier].load_chord(value);
-        } else if (modifiers_notes[current_modifier].get_action() == MODIFIER_ARP) {
+        } else if (modifiers_notes[current_modifier].get_action() == MODIFIER_ARP || modifiers_notes[current_modifier].get_action() == MODIFIER_ARP_RAND) {
           ssd.draw_title_value("Mod" + modifiers_name[current_modifier], modifiers_notes[current_modifier].get_display_name());
           int value = modifiers_notes[current_modifier].get_value() + up;
           if (value < 0) value = N_ARP - 1;
