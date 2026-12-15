@@ -7,8 +7,8 @@ modifier_note::modifier_note() {}
 void modifier_note::set_action(int8_t _action) {
 
   action = _action;
-  if (action >= N_ACTION) action =0;
-  else if (action ==0) action = N_ACTION -1;
+  if (action >= N_ACTION) action = 0;
+  else if (action == 0) action = N_ACTION - 1;
   if (action == MODIFIER_ARP_RAND) arp.set_random(true);
   else if (action == MODIFIER_ARP) arp.set_random(false);
 }
@@ -25,14 +25,12 @@ int8_t modifier_note::get_value() {
   return value;
 }
 
-void modifier_note::set_arp_sustain(int _sustain_scaling)
-{
-  if ((action == MODIFIER_ARP) || (action==MODIFIER_ARP_RAND) ) arp.set_sustain_scaling(_sustain_scaling);
+void modifier_note::set_arp_sustain(int _sustain_scaling) {
+  if ((action == MODIFIER_ARP) || (action == MODIFIER_ARP_RAND)) arp.set_sustain_scaling(_sustain_scaling);
 }
 
-void modifier_note::set_tempo(unsigned long _tempo)
-{
-    if ((action == MODIFIER_ARP) || (action==MODIFIER_ARP_RAND) ) arp.set_tempo(_tempo);
+void modifier_note::set_tempo(unsigned long _tempo) {
+  if ((action == MODIFIER_ARP) || (action == MODIFIER_ARP_RAND)) arp.set_tempo(_tempo);
 }
 
 String modifier_note::get_action_name() {
@@ -71,7 +69,7 @@ char modifier_note::get_short_action_name() {
 
 String modifier_note::get_display_name() {
   if (action == MODIFIER_CHORD) return String(_chord.get_name());
-  if (action == MODIFIER_ARP || action==MODIFIER_ARP_RAND) return String(arp.get_name());
+  if (action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) return String(arp.get_name());
   else return String(value);
 }
 
@@ -93,7 +91,7 @@ void modifier_note::pressed() {
   last_press_time = millis();
 
   if (action == MODIFIER_TEMPORARY_TRANSPOSE) temporary_transpose += value;
-  else if (action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) arp.start();
+  else if (action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) arp_prestarted = true;  //
 }
 
 void modifier_note::released() {
@@ -138,10 +136,18 @@ bool modifier_note::apply(byte* note, byte* previous_note) {
     return false;
   }
 
-  if ((action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) && arp.is_started()) {
-    arp.change(note[0]);
-    note[0] = arp.next();
-  }
+  if (action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) 
+  {
+    if (arp_prestarted) {
+      arp.start();
+      arp_prestarted = false;
+    }
+
+    if (arp.is_started()) {
+      arp.change(note[0]);
+      note[0] = arp.next();
+    }
+}
 
   if (action == MODIFIER_CHORD && currently_pressed) {
     _chord.apply(note, previous_note);
@@ -177,7 +183,10 @@ void modifier_note::load_chord(unsigned int selected) {
   _chord.set_notes(chord_N[selected], chord_notes[selected], chord_name[selected], chord_long_names[selected]);
 }
 
-void modifier_note::breath_out()
-{
-    if ((action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) && arp.is_started()) arp.stop();
+void modifier_note::breath_out() {
+  if ((action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) && arp.is_started()) arp.stop();
+}
+
+void modifier_note::breath_in() {
+  if ((action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) && is_pressed()) arp_prestarted=true;
 }

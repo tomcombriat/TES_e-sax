@@ -44,6 +44,8 @@ class modifier_note
     bool is_pressed();
     unsigned long get_last_press_time();
     void breath_out();
+    void breath_in();
+
 
     bool apply(byte * note, byte * previous_note);
     void stop();
@@ -65,6 +67,7 @@ class modifier_note
     bool pressed_event = false;
     bool released_event = false;
     unsigned long last_press_time = 0;
+    bool arp_prestarted = false;
 };
 
 

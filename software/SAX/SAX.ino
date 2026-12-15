@@ -438,6 +438,7 @@ void loop() {
         if (i) MIDI.sendNoteOn(manager.get_note()[i], vel, midi_channel_chords);
         else MIDI.sendNoteOn(manager.get_note()[i], vel, midi_channel);
       }
+      for (byte i = 0; i < N_MODIFIERS; i++) modifiers_notes[i].breath_in();
       //else break;
     }
     played = true;
