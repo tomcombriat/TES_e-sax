@@ -43,6 +43,7 @@ class modifier_note
     bool has_been_released();
     bool is_pressed();
     unsigned long get_last_press_time();
+    void breath_out();
 
     bool apply(byte * note, byte * previous_note);
     void stop();

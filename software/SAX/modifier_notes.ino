@@ -139,11 +139,8 @@ bool modifier_note::apply(byte* note, byte* previous_note) {
   }
 
   if ((action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) && arp.is_started()) {
-    if (note[0] !=0){
     arp.change(note[0]);
     note[0] = arp.next();
-    }
-    else arp.stop();
   }
 
   if (action == MODIFIER_CHORD && currently_pressed) {
@@ -178,4 +175,9 @@ void modifier_note::load_chord(unsigned int selected) {
   if (selected >= N_CHORD) selected = 0;
   value = selected;
   _chord.set_notes(chord_N[selected], chord_notes[selected], chord_name[selected], chord_long_names[selected]);
+}
+
+void modifier_note::breath_out()
+{
+    if ((action == MODIFIER_ARP || action == MODIFIER_ARP_RAND) && arp.is_started()) arp.stop();
 }
